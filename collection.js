@@ -21,6 +21,71 @@ const collectionDashboard = (() => {
       .map(({date,index})=>[date,values[index]]);
   }
 
+  // Shared Overview-style white card for all three ECharts charts on this stage.
+  // It lives on <body> with the max z-index, floats above every dashboard layer and
+  // sits 12px above the cursor, clamped to the viewport rather than the chart section.
+  function floatingTooltip(element,formatter) {
+    return {
+      ...tooltipBase,
+      trigger:'axis',
+      confine:false,
+      position:(point,_params,_dom,_rect,size)=>{
+        const [width,height]=size.contentSize;
+        const bounds=element.getBoundingClientRect();
+        // The dashboard is CSS-scaled: ECharts' point is in unscaled chart pixels,
+        // and it multiplies the coordinates we return by the same factor.
+        const scaleX=bounds.width/(element.offsetWidth||bounds.width)||1;
+        const scaleY=bounds.height/(element.offsetHeight||bounds.height)||1;
+        const cursorX=bounds.left+point[0]*scaleX;
+        const cursorY=bounds.top+point[1]*scaleY;
+        const edge=8,gap=12;
+        const left=Math.max(edge,Math.min(cursorX-width/2,window.innerWidth-width-edge));
+        let top=cursorY-height-gap;
+        if(top<edge)top=cursorY+gap;
+        top=Math.max(edge,Math.min(top,window.innerHeight-height-edge));
+        return [(left-bounds.left)/scaleX,(top-bounds.top)/scaleY];
+      },
+      axisPointer:{type:'line',snap:true,lineStyle:{color:'#ff5f00',width:1,opacity:.7}},
+      formatter
+    };
+  }
+
+  function axisDate(value) {
+    const [year,month,day]=String(value).split('-');
+    return year&&month&&day?`${month}/${day}/${year}`:value;
+  }
+
+  function cardRows(date,items) {
+    const rows=items.map(({label,color,value})=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+        <span style="color:#6d6d6d"><i style="display:inline-block;width:6px;height:6px;border-radius:2px;background:${color};margin-right:5px;vertical-align:0"></i>${label}</span>
+        <strong style="white-space:nowrap">${value}</strong>
+      </div>`).join('');
+    return `<div style="${tooltipStyle}"><div style="color:#6d6d6d">${date}</div>${rows}</div>`;
+  }
+
+  const energyFormatter=(params)=>{
+    const items=Array.isArray(params)?params:[params];
+    if(!items.length)return '';
+    return cardRows(axisDate(items[0].axisValue),items.map(item=>{
+      const isCost=item.seriesName.includes('Cost');
+      return {label:isCost?'Energy Cost':'Energy Consumption',color:item.color,
+        value:`${Number(item.value).toLocaleString('en-US')} ${isCost?'SAR':'kWh'}`};
+    }));
+  };
+
+  const volumeFormatter=(params)=>{
+    const item=Array.isArray(params)?params[0]:params;
+    if(!item)return '';
+    return cardRows(axisDate(item.axisValue),[{label:item.seriesName,
+      color:item.seriesName.includes('Treated')?'#5fc8ff':'#1971e5',
+      value:`${Number(item.value).toFixed(2)}M m³`}]);
+  };
+
+  function hideTips() {
+    [energyChart,collectedChart,treatedChart].forEach(chart=>chart?.dispatchAction({type:'hideTip'}));
+  }
+
   function renderEnergy() {
     if (leftColumn.hidden) return;
     const points = energyCosts.map((cost,index)=>({index,cost,use:energyUse[index],date:new Date(Date.UTC(2024,index,24)).toISOString().slice(0,10)}))
@@ -30,7 +95,7 @@ const collectionDashboard = (() => {
       animation:false,
       grid:{left:34,right:34,top:10,bottom:30},
       legend:{bottom:0,itemWidth:10,itemHeight:4,itemGap:12,textStyle:{fontFamily:'Manrope',fontSize:9,color:'#6d6d6d'},data:['Wastewater Collection Energy Cost','Wastewater Collection Energy Consumption']},
-      tooltip:{...tooltipBase,trigger:'axis',confine:true},
+      tooltip:floatingTooltip(energyChartElement,energyFormatter),
       xAxis:{type:'category',data:points.map(point=>point.date),axisTick:{show:false},axisLabel:{fontSize:9,color:'#6d6d6d',formatter:(date,index)=>index===0?date.slice(2,7):months[Number(date.slice(5,7))-1]},axisLine:{lineStyle:{color:'#999'}}},
       yAxis:[
         {type:'value',min:0,max:1800,interval:600,axisLabel:{fontSize:9,color:'#6d6d6d'},splitLine:{lineStyle:{color:'rgba(109,109,109,.12)'}}},
@@ -50,7 +115,7 @@ const collectionDashboard = (() => {
       grid:{left:4,right:4,top:8,bottom:4},
       xAxis:{type:'category',show:false,data:visibleTrend(values).map(row=>row[0]),boundaryGap:false},
       yAxis:{type:'value',show:false,scale:true},
-      tooltip:{...tooltipBase,trigger:'axis',confine:true},
+      tooltip:floatingTooltip(target==='collected'?collectedChartElement:treatedChartElement,volumeFormatter),
       graphic:visibleTrend(values).length?[]:[{type:'text',left:'center',top:'middle',style:{text:'No sample data',fill:'#6d6d6d',font:'10px Manrope'}}],
       series:[{name,type:'line',data:visibleTrend(values).map(row=>row[1]),smooth:.32,symbol:'none',lineStyle:{color,width:1.5},areaStyle:{color},emphasis:{focus:'series',showSymbol:true,symbol:'circle',symbolSize:5}}]
     };
@@ -59,6 +124,7 @@ const collectionDashboard = (() => {
   }
 
   function renderCharts() {
+    hideTips();
     if (rightColumn.hidden) return;
     if (leftColumn.hidden) {
       // Keep the two right-side history charts available while the left panel is hidden.
@@ -74,6 +140,7 @@ const collectionDashboard = (() => {
     document.querySelector('.chain-card--collection').focus({preventScroll:true});
   });
   document.querySelector('#collection-print').addEventListener('click',()=>window.print());
+  document.querySelector('.collection-right-scroll').addEventListener('scroll',hideTips);
   document.querySelector('.collection-alert-card [data-region]').addEventListener('click',event=>{
     event.preventDefault();
     const target=document.querySelector('.map-region[data-region="'+event.currentTarget.dataset.region+'"]');
@@ -83,6 +150,7 @@ const collectionDashboard = (() => {
     setActive(active) {
       leftColumn.hidden=rightColumn.hidden=!active;
       if(active)renderCharts();
+      else hideTips();
     },
     setRegion(region) { geography.textContent=region?'Saudi Arabia / '+region:'Saudi Arabia'; },
     setPeriod(next) { period.start=next.start;period.end=next.end;renderCharts(); },

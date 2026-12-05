@@ -240,6 +240,14 @@ body { color:var(--ink); font-family:Manrope, 'IBM Plex Sans', sans-serif; }
 .production-supply-value small { font-size:14px; font-weight:400; }
 .production-supply-value span { display:block; margin-top:8px; font-size:14px; line-height:18px; }
 .production-donut { width:80px; height:80px; flex:none; display:flex; align-items:center; justify-content:center; border-radius:50%; background:conic-gradient(#ff5f00 0deg 230deg,#ffb700 230deg 260deg,#33b18f 260deg 292deg,#478eea 292deg 360deg); position:relative; color:#161616; font-size:10px; }
+/* Production's OPEX ring has all five legend items. Angles are proportional to the values
+   printed on the card: 456.98 / 328.41 / 136.21 / 138.32 / 128.00 = 1187.92 M SAR. */
+/* G&A is orange and "other costs" is light grey here (swapped from the Overview pie). */
+[data-donut="opex"] { background:conic-gradient(#dcdcdc 0deg 138.49deg,#ff5f00 138.49deg 238.01deg,#ffb700 238.01deg 279.29deg,#33b18f 279.29deg 321.21deg,#478eea 321.21deg 360deg); }
+/* Storage and Distribution use the same five-item OPEX ring, with angles from their
+   printed values: 456 / 328 / 136 / 138 / 128 = 1186 M SAR. Colours follow the
+   Production ring (G&A orange, other costs light grey). */
+[data-donut="storage-opex"], [data-donut="distribution-opex"] { background:conic-gradient(#dcdcdc 0deg 138.41deg,#ff5f00 138.41deg 237.98deg,#ffb700 237.98deg 279.26deg,#33b18f 279.26deg 321.15deg,#478eea 321.15deg 360deg); }
 .production-donut::before { content:""; position:absolute; inset:9px; border-radius:50%; background:#fff; }
 .production-donut span { position:relative; z-index:1; }
 /* Reveal only the colored ring; keep its center label and hole stationary. */
@@ -316,6 +324,8 @@ body { color:var(--ink); font-family:Manrope, 'IBM Plex Sans', sans-serif; }
 .chart-tooltip-row span { color:#6d6d6d; white-space:nowrap; }
 .chart-tooltip-row i { display:inline-block; width:6px; height:6px; border-radius:2px; margin-right:5px; vertical-align:0; }
 .chart-tooltip-row strong { white-space:nowrap; }
+.chart-tooltip-value { display:block; margin-top:2px; font-weight:700; white-space:nowrap; }
+[data-donut] { cursor:pointer; }
 .axis-label { position:absolute; left:-42px; color:#6d6d6d; font-size:9px; }
 .axis-label--top { top:-6px; }.axis-label--bottom { bottom:-6px; }
 .production-line-chart .line { position:absolute; left:28px; right:12px; height:2px; border-radius:2px; transform-origin:left center; }
@@ -549,7 +559,8 @@ button.transmission-crumb-link { cursor:pointer; }
 .distribution-loss-card { height:112px; padding:16px; display:grid; grid-template-columns:1fr 80px 1fr; gap:8px; align-items:center; }
 .distribution-loss-card > div:first-child strong,.distribution-network-card strong,.distribution-billing-card strong,.distribution-connections-card strong { display:block; font-size:30px; line-height:36px; font-weight:600; white-space:nowrap; }
 .distribution-loss-card > div:first-child span,.distribution-network-card span,.distribution-billing-card span,.distribution-connections-card span { display:block; margin-top:4px; font-size:13px; line-height:18px; }
-.distribution-loss-donut { width:72px; height:72px; position:relative; display:grid; place-items:center; border-radius:50%; background:conic-gradient(#ff7f33 0 148deg,#68c5ef 148deg 360deg); font-size:10px; }
+/* 735 / 1,783 = 41.22% of the ring, i.e. 148.4deg; the rest is Technical losses. */
+.distribution-loss-donut { width:72px; height:72px; position:relative; display:grid; place-items:center; border-radius:50%; background:conic-gradient(#ff7f33 0 148.4deg,#68c5ef 148.4deg 360deg); font-size:10px; }
 .distribution-loss-donut::before { content:""; position:absolute; inset:9px; border-radius:50%; background:white; }
 .distribution-loss-donut span { z-index:1; }
 .distribution-loss-legend { display:flex; flex-direction:column; gap:8px; font-size:12px; }
@@ -684,7 +695,7 @@ button.transmission-crumb-link { cursor:pointer; }
 .treatment-quality-ring,.treatment-cost-ring,.treatment-hours-ring { position:relative; width:80px; height:80px; flex:none; display:grid; place-items:center; border-radius:50%; }
 .treatment-quality-ring::before,.treatment-cost-ring::before,.treatment-hours-ring::before { content:""; position:absolute; inset:10px; border-radius:50%; background:#fff; }
 .treatment-quality-ring > *,.treatment-cost-ring > *,.treatment-hours-ring > * { position:relative; z-index:1; }
-.treatment-quality-ring { background:conic-gradient(from 25deg,#009e73 0deg 342deg,#dceee8 342deg 360deg); }
+.treatment-quality-ring { background:conic-gradient(#009e73 0deg 342deg,#dceee8 342deg 360deg); }
 .treatment-quality-ring strong { font-size:30px; font-weight:600; }
 .treatment-quality-ring small { font-size:16px; font-weight:400; }
 .treatment-quality-summary > span { display:block; font-size:12px; line-height:16px; font-weight:300; color:rgba(22,22,22,.8); }
@@ -722,8 +733,8 @@ button.transmission-crumb-link { cursor:pointer; }
 .treatment-availability-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
 .treatment-availability-grid > div { display:flex; gap:8px; min-width:0; }
 .treatment-hours-ring { font-size:12px; line-height:14px; text-align:center; font-weight:500; }
-.treatment-hours-ring--period { background:conic-gradient(from 70deg,#ff5f00 0deg 15deg,#009e73 15deg 360deg); }
-.treatment-hours-ring--outage { background:conic-gradient(from 70deg,#ffc6a4 0deg 144deg,#ff7f33 144deg 360deg); }
+.treatment-hours-ring--period { background:conic-gradient(#009e73 0deg 345deg,#ff5f00 345deg 360deg); }
+.treatment-hours-ring--outage { background:conic-gradient(#ff7f33 0deg 216deg,#ffc6a4 216deg 360deg); }
 .treatment-availability dl { margin:0; display:flex; flex-direction:column; gap:8px; min-width:0; }
 .treatment-availability dl > div { display:flex; flex-direction:column-reverse; padding-left:10px; position:relative; }
 .treatment-availability dl > div::before { content:""; position:absolute; width:4px; height:4px; left:0; top:8px; background:#ff5f00; }
@@ -773,7 +784,7 @@ button.transmission-crumb-link { cursor:pointer; }
 .reuse-issued { background:#fa4d56; }
 .reuse-metered { background:#478eea; }
 .reuse-bill-chart { display:flex; align-items:center; gap:16px; }
-.reuse-bill-ring { position:relative; width:80px; height:80px; display:grid; place-items:center; flex:none; border-radius:50%; background:conic-gradient(from -18deg,#478eea 0deg 275deg,#fa4d56 275deg 360deg); }
+.reuse-bill-ring { position:relative; width:80px; height:80px; display:grid; place-items:center; flex:none; border-radius:50%; background:conic-gradient(#478eea 0deg 275deg,#fa4d56 275deg 360deg); }
 .reuse-bill-ring::before { content:""; position:absolute; inset:10px; border-radius:50%; background:#fff; }
 .reuse-bill-ring span { position:relative; z-index:1; font-size:12px; line-height:14px; font-weight:500; }
 .reuse-bill-values { display:flex; flex-direction:column; gap:8px; }

@@ -33,6 +33,60 @@ const treatmentDashboard = (() => {
     return charts[key] ??= echarts.init(chartElements[key],null,{renderer:'canvas'});
   }
 
+  // Shared Overview-style white card for all three ECharts charts on this stage.
+  // It lives on <body> with the max z-index, floats above every dashboard layer and
+  // sits 12px above the cursor, clamped to the viewport rather than the chart section.
+  function floatingTooltip(element,formatter) {
+    return {
+      ...tooltipBase,
+      hideDelay:0,
+      trigger:'axis',
+      confine:false,
+      position:(point,_params,_dom,_rect,size)=>{
+        const [width,height]=size.contentSize;
+        const bounds=element.getBoundingClientRect();
+        // The dashboard is CSS-scaled: ECharts' point is in unscaled chart pixels,
+        // and it multiplies the coordinates we return by the same factor.
+        const scaleX=bounds.width/(element.offsetWidth||bounds.width)||1;
+        const scaleY=bounds.height/(element.offsetHeight||bounds.height)||1;
+        const cursorX=bounds.left+point[0]*scaleX;
+        const cursorY=bounds.top+point[1]*scaleY;
+        const edge=8,gap=12;
+        const left=Math.max(edge,Math.min(cursorX-width/2,window.innerWidth-width-edge));
+        let top=cursorY-height-gap;
+        if(top<edge)top=cursorY+gap;
+        top=Math.max(edge,Math.min(top,window.innerHeight-height-edge));
+        return [(left-bounds.left)/scaleX,(top-bounds.top)/scaleY];
+      },
+      axisPointer:{type:'line',snap:true,lineStyle:{color:'#ff5f00',width:1,opacity:.7}},
+      formatter
+    };
+  }
+
+  function axisDate(value) {
+    const [year,month,day]=String(value).split('-');
+    return year&&month&&day?`${month}/${day}/${year}`:value;
+  }
+
+  function cardRows(date,items) {
+    const rows=items.map(({label,color,value})=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+        <span style="color:#6d6d6d"><i style="display:inline-block;width:6px;height:6px;border-radius:2px;background:${color};margin-right:5px;vertical-align:0"></i>${label}</span>
+        <strong style="white-space:nowrap">${value}</strong>
+      </div>`).join('');
+    return `<div style="${tooltipStyle}"><div style="color:#6d6d6d">${date}</div>${rows}</div>`;
+  }
+
+  const energyFormatter=(params)=>{
+    const items=Array.isArray(params)?params:[params];
+    if(!items.length)return '';
+    return cardRows(axisDate(items[0].axisValue),items.map(item=>{
+      const isCost=item.seriesIndex===0;
+      return {label:isCost?'Energy Cost':'Energy Consumption',color:isCost?'#5fc8ff':'#ff5f00',
+        value:`${Number(item.value).toLocaleString('en-US')} ${isCost?'SAR':'kWh'}`};
+    }));
+  };
+
   function renderEnergy(rows) {
     const costName = 'Total Energy Cost with Wastewater Treatment Services';
     const useName = 'Total Energy Consumption with Wastewater Treatment Services';
@@ -41,7 +95,7 @@ const treatmentDashboard = (() => {
       textStyle:{fontFamily:'Manrope'},
       grid:{left:46,right:48,top:4,bottom:64},
       legend:{bottom:0,left:'center',orient:'vertical',itemGap:6,itemWidth:10,itemHeight:5,textStyle:{fontFamily:'Manrope',fontSize:11,color:'#6d6d6d'},data:[costName,useName]},
-      tooltip:{...tooltipBase,hideDelay:0,trigger:'axis',formatter:params => `<div style="${tooltipStyle}"><div style="color:#6d6d6d">${params[0]?.axisValue || ''}</div>${params.map(item => `<div>${item.marker}${item.seriesIndex === 0 ? 'Energy Cost' : 'Energy Consumption'}: <strong>${Number(item.value).toLocaleString('en-US')} ${item.seriesIndex === 0 ? 'SAR' : 'kWh'}</strong></div>`).join('')}</div>`},
+      tooltip:floatingTooltip(chartElements.energy,energyFormatter),
       xAxis:{type:'category',data:rows.map(row => row.date),axisTick:{show:false},axisLine:{lineStyle:{color:'#999'}},axisLabel:{color:'#6d6d6d',fontFamily:'Manrope',fontSize:9,lineHeight:10,interval:0,rich:{month:{fontSize:9,lineHeight:10},year:{fontSize:6,lineHeight:8,color:'#999'}},formatter:(date,index) => { const month=monthNames[Number(date.slice(5,7))-1]; return index===0 || date.slice(5,7)==='01' ? `{month|${month}}\n{year|${date.slice(0,4)}}` : month; }}},
       yAxis:[
         {type:'value',min:0,max:1800,interval:900,axisLabel:{fontSize:11,color:'#6d6d6d',formatter:value=>value===0?'(SAR)0':value},splitLine:{lineStyle:{color:'rgba(109,109,109,.12)'}}},
@@ -61,7 +115,10 @@ const treatmentDashboard = (() => {
       grid:{left:2,right:3,top:22,bottom:12},
       xAxis:{type:'category',show:false,boundaryGap:false,data:rows.map(row=>row.date)},
       yAxis:{type:'value',show:false,scale:true},
-      tooltip:{...tooltipBase,hideDelay:0,trigger:'axis',axisPointer:{type:'line',lineStyle:{color,type:'dotted',width:1}},formatter:params => {const item=params[0];return item ? `<div style="${tooltipStyle}"><div style="color:#6d6d6d">${item.axisValue}</div><div>${name}</div><strong>${Number(item.value).toFixed(2)}M m³</strong></div>` : ''; }},
+      tooltip:floatingTooltip(chartElements[key],params => {
+        const item=Array.isArray(params)?params[0]:params;
+        return item ? cardRows(axisDate(item.axisValue),[{label:name,color,value:`${Number(item.value).toFixed(2)}M m³`}]) : '';
+      }),
       graphic:emptyGraphic(rows),
       series:[{name,type:'line',smooth:.42,data:rows.map(row=>row[key]),showSymbol:rows.length===1,symbol:'circle',symbolSize:7,lineStyle:{color,width:1.8},itemStyle:{color:'#fff',borderColor:color,borderWidth:1.5},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:color+'66'},{offset:1,color:color+'00'}])}}]
     },true);

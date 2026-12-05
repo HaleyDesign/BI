@@ -25,7 +25,45 @@ const distributionDashboard = (() => {
       color:series.map(item=>item.color),
       grid:{left:42,right:8,top:6,bottom:40},
       legend:{bottom:0,itemWidth:10,itemHeight:3,itemGap:12,textStyle:{color:'#6d6d6d',fontFamily:'Manrope',fontSize:10},data:series.map(item=>item.name)},
-      tooltip:{...tooltipBase,trigger:'axis',confine:true},
+      // Same Overview-style white card as the Production/Storage charts: it lives on
+      // <body> with the max z-index and floats above every dashboard layer, 12px above
+      // the cursor, clamped to the viewport instead of being pinned inside the section.
+      tooltip:{
+        ...tooltipBase,
+        trigger:'axis',
+        confine:false,
+        position:(point,_params,_dom,_rect,size)=>{
+          const [width,height]=size.contentSize;
+          const bounds=chartElement.getBoundingClientRect();
+          // The dashboard is CSS-scaled: ECharts' point is in unscaled chart pixels,
+          // while bounds and the cursor are viewport pixels. ECharts applies the same
+          // factor to the coordinates we return, so convert back to chart-local values.
+          const scaleX=bounds.width/(chartElement.offsetWidth||bounds.width)||1;
+          const scaleY=bounds.height/(chartElement.offsetHeight||bounds.height)||1;
+          const cursorX=bounds.left+point[0]*scaleX;
+          const cursorY=bounds.top+point[1]*scaleY;
+          const edge=8;
+          const gap=12;
+          const left=Math.max(edge,Math.min(cursorX-width/2,window.innerWidth-width-edge));
+          let top=cursorY-height-gap;
+          if(top<edge)top=cursorY+gap;
+          top=Math.max(edge,Math.min(top,window.innerHeight-height-edge));
+          return [(left-bounds.left)/scaleX,(top-bounds.top)/scaleY];
+        },
+        axisPointer:{type:'line',snap:true,lineStyle:{color:'#ff5f00',width:1,opacity:.7}},
+        formatter:(params)=>{
+          const items=Array.isArray(params)?params:[params];
+          if(!items.length)return '';
+          const [year,month,day]=String(items[0].axisValue).split('-');
+          const date=year&&month&&day?`${month}/${day}/${year}`:items[0].axisValue;
+          const rows=items.map(item=>`
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+              <span style="color:#6d6d6d"><i style="display:inline-block;width:6px;height:6px;border-radius:2px;background:${item.color};margin-right:5px;vertical-align:0"></i>${item.seriesName}</span>
+              <strong style="white-space:nowrap">${Number(item.value).toFixed(2)}M m³</strong>
+            </div>`).join('');
+          return `<div style="${tooltipStyle}"><div style="color:#6d6d6d">${date}</div>${rows}</div>`;
+        }
+      },
       xAxis:{
         type:'category',boundaryGap:true,data:rows.map(({date})=>date),
         axisLine:{lineStyle:{color:'#999'}},axisTick:{show:false},
@@ -46,6 +84,10 @@ const distributionDashboard = (() => {
     document.querySelector('.chain-card--distribution').focus({preventScroll:true});
   });
   document.querySelector('#distribution-print').addEventListener('click',()=>window.print());
+  document.querySelector('.distribution-right-scroll').addEventListener('scroll',()=>{
+    // The floating tooltip lives on <body>; hide it when the chart scrolls away.
+    chart?.dispatchAction({type:'hideTip'});
+  });
 
   return {
     setActive(active) {

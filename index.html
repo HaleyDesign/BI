@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f4f4f4" />
     <link rel="icon" href="./assets/icons/house.svg?v=house-20261116a" type="image/svg+xml" />
     <title>Decision Tower | Overview</title>
-    <link rel="stylesheet" href="./styles.css?v=production-tooltip-20261205" />
+    <link rel="stylesheet" href="./styles.css?v=treatment-reuse-ring-top-20261205" />
   </head>
   <body>
     <main id="stage" aria-label="Decision Tower Overview dashboard">
@@ -196,7 +196,7 @@
           </article>
           <article class="glass production-supply-card">
             <div class="production-supply-value"><strong>12.30M<small>m<sup>3</sup></small></strong><span>Supply Volume</span></div>
-            <div class="production-donut"><span>OPEX</span></div>
+            <div class="production-donut" data-donut="opex"><span>OPEX</span></div>
             <div class="production-opex"><span>Annual energy cost <b>128.00</b></span><span>Annual labor cost <b>136.21</b></span><span>Annual O&amp;M cost <b>138.32</b></span><span>Annual G&amp;A cost <b>328.41</b></span><span>Annual other costs <b>456.98</b></span></div>
           </article>
           <article class="glass production-safety-card"><div><strong>5</strong><span>Work Injury Cases <small>(YTD)</small></span></div><div><strong>1</strong><span>Work Fatality Cases <small>(YTD)</small></span></div></article>
@@ -226,7 +226,7 @@
           <div class="production-right-scroll" aria-label="Production metrics list">
           <article class="glass production-chart-card production-chart-card--volume"><div class="production-chart-heading"><h2>Water Production Volumes <i>PIS</i></h2><small>* Public Only</small></div><div class="production-line-chart"><span class="axis-label axis-label--top">8M</span><span class="axis-label axis-label--bottom">4M (m³)</span><span class="line line--blue"></span><span class="line line--cyan"></span><div class="chart-hover" id="production-volume-hover" role="presentation"><span class="chart-hover-pointer"></span></div><div class="chart-dates"><span>1/24/2025</span><span>2/24</span><span>3/24</span></div></div><div class="production-legend"><span><i class="legend-blue"></i>Actual Production</span><span><i class="legend-cyan"></i>Exported Volumes</span></div></article>
           <article class="glass production-chart-card production-utilization-card"><small class="public-only">* Public Only</small><strong>77.9<em>%</em></strong><b class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</b><h2>Water Production Assets Utilization <i>PIS</i></h2><div class="production-utilization-values"><div><strong>714.45M<small>m<sup>3</sup></small></strong><div class="production-trend-badges"><span class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</span><span class="change-badge change-badge--blue"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />15.8M m<sup>3</sup>/d</span></div><span>Designed Capacity <i>PIS</i></span></div><div><strong>556.89M<small>m<sup>3</sup></small></strong><div class="production-trend-badges"><span class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</span></div><span>Actual Production <i>PIS</i></span></div></div></article>
-          <article class="glass production-chart-card production-availability-card"><small class="public-only">* Public Only</small><strong>96.5<em>%</em></strong><h2>Water Production Assets Availability <i>PIS</i></h2><div class="availability-row"><div class="availability-group"><div class="mini-donut mini-donut--green"><span>Period<br />Hours</span></div><div class="availability-values"><span><i></i><b>11,450</b><small>Availability Hours</small></span><span><i></i><b>500</b><small>Outage Hours</small></span></div></div><div class="availability-group"><div class="mini-donut mini-donut--orange"><span>Outage<br />Hours</span></div><div class="availability-values"><span><i></i><b>300</b><small>Planned</small></span><span><i></i><b>200</b><small>Maintenance</small></span></div></div></div></article>
+          <article class="glass production-chart-card production-availability-card"><small class="public-only">* Public Only</small><strong>96.5<em>%</em></strong><h2>Water Production Assets Availability <i>PIS</i></h2><div class="availability-row"><div class="availability-group"><div class="mini-donut mini-donut--green" data-donut="period"><span>Period<br />Hours</span></div><div class="availability-values"><span><i></i><b>11,450</b><small>Availability Hours</small></span><span><i></i><b>500</b><small>Outage Hours</small></span></div></div><div class="availability-group"><div class="mini-donut mini-donut--orange" data-donut="outage"><span>Outage<br />Hours</span></div><div class="availability-values"><span><i></i><b>300</b><small>Planned</small></span><span><i></i><b>200</b><small>Maintenance</small></span></div></div></div></article>
           <article class="glass production-chart-card production-energy-card"><div class="production-chart-heading"><h2>Water Production Services Energy <br />Consumption <i>PIS</i></h2><small>* Public Only</small></div><div class="energy-chart"><span class="energy-line"></span><span class="energy-area"></span><span class="energy-axis">3<br /><br />2<br /><br />1 (kWh)</span><div class="chart-hover" id="production-energy-hover" role="presentation"><span class="chart-hover-pointer"></span></div><div class="chart-dates"><span>1/24</span><span>2/24</span><span>3/24</span></div></div></article>
           </div>
         </section>
@@ -244,7 +244,7 @@
           </article>
           <article class="glass production-supply-card">
             <div class="production-supply-value"><strong>18.30<small>Mn m³</small></strong><span>Supply Volume</span></div>
-            <div class="production-donut"><span>OPEX</span></div>
+            <div class="production-donut" data-donut="storage-opex"><span>OPEX</span></div>
             <div class="production-opex"><span>Annual energy cost <b>128</b></span><span>Annual labor cost <b>136</b></span><span>Annual O&amp;M cost <b>138</b></span><span>Annual G&amp;A cost <b>328</b></span><span>Annual other costs <b>456</b></span></div>
           </article>
           <article class="glass production-quality-card">
@@ -276,7 +276,7 @@
             </article>
             <article class="glass production-chart-card storage-daily-card"><h2>Daily Storage Amount</h2><div id="storage-daily-chart" role="img" aria-label="Daily stock quantity, designed capacity and recommended level"></div></article>
             <article class="glass production-chart-card storage-count-card"><strong>538</strong><h2>Number of Tanks</h2></article>
-            <article class="glass production-chart-card production-availability-card storage-availability"><strong>96.5<em>%</em></strong><h2>Strategic Storage Assets Availability</h2><div class="availability-row"><div class="availability-group"><div class="mini-donut mini-donut--green"><span>Period<br />Hours</span></div><div class="availability-values"><span><i></i><b>11,450</b><small>Availability Hours</small></span><span><i></i><b>500</b><small>Outage Hours</small></span></div></div><div class="availability-group"><div class="mini-donut mini-donut--orange"><span>Outage<br />Hours</span></div><div class="availability-values"><span><i></i><b>300</b><small>Planned</small></span><span><i></i><b>200</b><small>Maintenance</small></span></div></div></div></article>
+            <article class="glass production-chart-card production-availability-card storage-availability"><strong>96.5<em>%</em></strong><h2>Strategic Storage Assets Availability</h2><div class="availability-row"><div class="availability-group"><div class="mini-donut mini-donut--green" data-donut="storage-period"><span>Period<br />Hours</span></div><div class="availability-values"><span><i></i><b>11,450</b><small>Availability Hours</small></span><span><i></i><b>500</b><small>Outage Hours</small></span></div></div><div class="availability-group"><div class="mini-donut mini-donut--orange" data-donut="storage-outage"><span>Outage<br />Hours</span></div><div class="availability-values"><span><i></i><b>300</b><small>Planned</small></span><span><i></i><b>200</b><small>Maintenance</small></span></div></div></div></article>
           </div>
         </section>
 
@@ -312,7 +312,7 @@
           <article class="glass distribution-asset-card"><b class="kpi-icon"><img src="./assets/icons/dt_icon_circle_dollar_sign.svg" alt="" /></b><strong>1.20B<small>SAR</small></strong><span>Net Book Value of Distribution Assets</span></article>
           <article class="glass production-supply-card distribution-supply-card">
             <div class="production-supply-value"><strong>18.30<small>Mn m³</small></strong><span>Supply Volume</span></div>
-            <div class="production-donut"><span>OPEX</span></div>
+            <div class="production-donut" data-donut="distribution-opex"><span>OPEX</span></div>
             <div class="production-opex"><span>Annual energy cost <b>128</b></span><span>Annual labor cost <b>136</b></span><span>Annual O&amp;M cost <b>138</b></span><span>Annual G&amp;A cost <b>328</b></span><span>Annual other costs <b>456</b></span></div>
           </article>
           <article class="glass distribution-continuity-card">
@@ -341,7 +341,7 @@
           <div class="date-row"><button class="period-trigger distribution-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><button class="icon-button" id="distribution-print" type="button" aria-label="Print Distribution dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button></div>
           <div class="distribution-right-scroll" tabindex="0" aria-label="Distribution metrics list">
             <article class="glass distribution-chart-card"><h2>Water Distribution Volumes</h2><div id="distribution-volume-chart" role="img" aria-label="Total water into, billed by, and from the distribution network"></div></article>
-            <article class="glass distribution-loss-card"><div><strong>1783</strong><span>Non-Revenue Water Losses</span></div><div class="distribution-loss-donut"><span>Bills</span></div><div class="distribution-loss-legend"><span><i></i>Commercial <b>735</b></span><span><i></i>Technical <b>1,048</b></span></div></article>
+            <article class="glass distribution-loss-card"><div><strong>1783</strong><span>Non-Revenue Water Losses</span></div><div class="distribution-loss-donut" data-donut="distribution-loss"><span>Bills</span></div><div class="distribution-loss-legend"><span><i></i>Commercial <b>735</b></span><span><i></i>Technical <b>1,048</b></span></div></article>
             <article class="glass distribution-network-card"><div><strong>80</strong><span>Total Pipe Failures / Breaks</span></div><div><strong>3.2<small> KM</small></strong><span>Length of Distribution Network</span></div></article>
             <article class="glass distribution-billing-card"><div><strong>94<small>%</small></strong><span>Meter Reading Share of Water Supply Billing</span></div><div><strong>3.65M</strong><span>Total Metered Water Bills</span></div><div><strong>3.8M</strong><span>Total Issued Water Bills</span></div></article>
             <article class="glass distribution-connections-card"><div><strong>10.10M</strong><span>Total Metered Water Supply Connections</span></div><div><strong>50.00K</strong><span>Total New Water Connections</span></div></article>
@@ -360,17 +360,17 @@
           <article class="glass collection-energy-card"><h2>Wastewater Collection Energy Cost &amp; Consumption</h2><div id="collection-energy-chart" role="img" aria-label="Monthly wastewater collection energy cost and consumption"></div></article>
           <article class="glass collection-quality-card">
             <div><h2>Water Meeting Quality Standards</h2><span class="collection-quality-trend"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />1.5% <small>up from last year</small></span></div>
-            <div class="collection-quality-score"><strong>95%</strong></div>
+            <div class="collection-quality-score" data-donut="collection-quality"><strong>95%</strong></div>
             <div class="collection-quality-summary"><span>Total Parameters<br />Tested</span><strong>80 items</strong></div>
           </article>
-          <article class="glass collection-supply-card"><div class="collection-supply-value"><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div><div class="collection-donut collection-capex-donut"><span>CAPEX</span></div><div class="collection-donut collection-opex-donut"><span>OPEX</span></div></article>
+          <article class="glass collection-supply-card"><div class="collection-supply-value"><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div><div class="collection-donut collection-capex-donut" data-donut="collection-capex"><span>CAPEX</span></div><div class="collection-donut collection-opex-donut" data-donut="collection-opex"><span>OPEX</span></div></article>
         </section>
 
         <section class="collection-right-column" aria-label="Collection metrics" hidden>
           <div class="date-row"><button class="period-trigger collection-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><button class="icon-button" id="collection-print" type="button" aria-label="Print Collection dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button></div>
           <article class="glass collection-alert-card"><div><strong>Major Alerts</strong><img src="./assets/icons/dt_icon_alert_priority.svg" alt="" /></div><p><b>Urgent:</b> Severe Thunderstorm Warning - Possible Water Contamination</p><time>12:45 18-Jan-2025</time><span>Severe thunderstorm in <a href="#" data-region="Northern Borders">Northern Borders</a>, possible water contamination.</span></article>
           <div class="production-right-scroll collection-right-scroll" tabindex="0" aria-label="Collection metrics list">
-            <article class="glass collection-connection-card"><div class="collection-summary-grid"><div><strong>18<small> Days</small></strong><span>Time to Fulfil Wastewater Connections</span></div><div><strong>123,000</strong><span>Total Available Wastewater Connections</span></div><div><strong>116,500</strong><span>Number of Wastewater Collection Connections</span></div><div><strong>1,700</strong><span>Total Reconnected Wastewater Connections</span></div></div><div class="collection-bill-ratio"><span>Bill Collection Ratio of Water/Wastewater Services</span><div class="collection-ratio-donut"><strong>80<small>%</small></strong></div><small>Bill Collection Ratio</small></div><div class="collection-billed-amounts"><div><strong>11.2M<small> SAR</small></strong><span>Total Amount Billed for Water Collected</span></div><div><strong>10.3M<small> SAR</small></strong><span>Total Amount from Water Collected</span></div></div></article>
+            <article class="glass collection-connection-card"><div class="collection-summary-grid"><div><strong>18<small> Days</small></strong><span>Time to Fulfil Wastewater Connections</span></div><div><strong>123,000</strong><span>Total Available Wastewater Connections</span></div><div><strong>116,500</strong><span>Number of Wastewater Collection Connections</span></div><div><strong>1,700</strong><span>Total Reconnected Wastewater Connections</span></div></div><div class="collection-bill-ratio"><span>Bill Collection Ratio of Water/Wastewater Services</span><div class="collection-ratio-donut" data-donut="collection-ratio"><strong>80<small>%</small></strong></div><small>Bill Collection Ratio</small></div><div class="collection-billed-amounts"><div><strong>11.2M<small> SAR</small></strong><span>Total Amount Billed for Water Collected</span></div><div><strong>10.3M<small> SAR</small></strong><span>Total Amount from Water Collected</span></div></div></article>
             <article class="glass collection-network-card"><div class="collection-safety"><div><strong>5</strong><span>Total Work Injury Cases<br /><small>(YTD)</small></span></div><div><strong>1</strong><span>Total Work Fatality Cases<br /><small>(YTD)</small></span></div></div><div class="collection-trend-list"><div><span>Total Collected Volume by Wastewater Collection Network <small>(m³)</small></span><div class="collection-trend-chart" id="collection-volume-chart" role="img" aria-label="Collected volume by wastewater network trend"></div></div><div><span>Total Treated Volume of Wastewater <small>(m³)</small></span><div class="collection-trend-chart" id="collection-treated-chart" role="img" aria-label="Treated wastewater volume trend"></div></div></div><div class="collection-network-metrics"><div><strong>6.6</strong><span>Average Population with Wastewater Service</span></div><div><strong>1200<small> km</small></strong><span>Length of Wastewater Collection Network</span></div><div><strong>305</strong><span>Total Sewer Blockages</span></div></div></article>
           </div>
         </section>
@@ -390,13 +390,13 @@
           </article>
           <article class="glass treatment-quality-card">
             <div><h2>Water Meeting Quality Standards</h2><div class="treatment-quality-trend"><img src="./assets/treatment/trending-up.svg" alt="" /><b>1.5%</b><span>up from last year</span></div></div>
-            <div class="treatment-quality-ring" role="img" aria-label="95 percent of water meets quality standards"><strong>95<small>%</small></strong></div>
+            <div class="treatment-quality-ring" data-donut="treatment-quality" role="img" aria-label="95 percent of water meets quality standards"><strong>95<small>%</small></strong></div>
             <div class="treatment-quality-summary"><span>Total Parameters<br />Tested</span><strong>80 <small>items</small></strong></div>
           </article>
           <article class="glass treatment-supply-card">
             <div><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div>
-            <div class="treatment-cost-ring treatment-cost-ring--capex" role="img" aria-label="CAPEX cost composition"><span>CAPEX</span></div>
-            <div class="treatment-cost-ring treatment-cost-ring--opex" role="img" aria-label="OPEX cost composition"><span>OPEX</span></div>
+            <div class="treatment-cost-ring treatment-cost-ring--capex" data-donut="treatment-capex" role="img" aria-label="CAPEX cost composition"><span>CAPEX</span></div>
+            <div class="treatment-cost-ring treatment-cost-ring--opex" data-donut="treatment-opex" role="img" aria-label="OPEX cost composition"><span>OPEX</span></div>
           </article>
         </section>
 
@@ -409,8 +409,8 @@
               <div class="treatment-trend-row"><h2>Total Treated Volume of Wastewater up to Secondary<small> (m³)</small></h2><div class="treatment-trend-chart" id="treatment-secondary-chart" role="img" aria-label="Wastewater volume treated up to secondary level"></div></div>
               <div class="treatment-trend-row"><h2>Total Treated Volume of Wastewater to at least Tertiary<small> (m³)</small></h2><div class="treatment-trend-chart" id="treatment-tertiary-chart" role="img" aria-label="Wastewater volume treated to at least tertiary level"></div></div>
               <div class="treatment-availability"><strong>95.8<small>%</small></strong><h2>Wastewater Treatment Assets Availability</h2><div class="treatment-availability-grid">
-                <div><div class="treatment-hours-ring treatment-hours-ring--period" role="img" aria-label="11,450 available hours and 500 outage hours"><span>Period<br />Hours</span></div><dl><div><dt>Availability Hours</dt><dd>11,450</dd></div><div><dt>Outage Hours</dt><dd>500</dd></div></dl></div>
-                <div><div class="treatment-hours-ring treatment-hours-ring--outage" role="img" aria-label="300 planned outage hours and 200 maintenance hours"><span>Outage<br />Hours</span></div><dl><div><dt>Planned</dt><dd>300</dd></div><div><dt>Maintenance</dt><dd>200</dd></div></dl></div>
+                <div><div class="treatment-hours-ring treatment-hours-ring--period" data-donut="treatment-period" role="img" aria-label="11,450 available hours and 500 outage hours"><span>Period<br />Hours</span></div><dl><div><dt>Availability Hours</dt><dd>11,450</dd></div><div><dt>Outage Hours</dt><dd>500</dd></div></dl></div>
+                <div><div class="treatment-hours-ring treatment-hours-ring--outage" data-donut="treatment-outage" role="img" aria-label="300 planned outage hours and 200 maintenance hours"><span>Outage<br />Hours</span></div><dl><div><dt>Planned</dt><dd>300</dd></div><div><dt>Maintenance</dt><dd>200</dd></div></dl></div>
               </div></div>
             </article>
           </div>
@@ -428,10 +428,10 @@
           </article>
           <article class="glass treatment-quality-card">
             <div><h2>Water Meeting Quality Standards</h2><div class="treatment-quality-trend"><img src="./assets/treatment/trending-up.svg" alt="" /><b>1.5%</b><span>up from last year</span></div></div>
-            <div class="treatment-quality-ring" role="img" aria-label="95 percent of reused water meets quality standards"><strong>95<small>%</small></strong></div>
+            <div class="treatment-quality-ring" data-donut="reuse-quality" role="img" aria-label="95 percent of reused water meets quality standards"><strong>95<small>%</small></strong></div>
             <div class="treatment-quality-summary"><span>Total Parameters<br />Tested</span><strong>80 <small>items</small></strong></div>
           </article>
-          <article class="glass treatment-supply-card"><div><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div><div class="treatment-cost-ring treatment-cost-ring--capex" role="img" aria-label="CAPEX cost composition"><span>CAPEX</span></div><div class="treatment-cost-ring treatment-cost-ring--opex" role="img" aria-label="OPEX cost composition"><span>OPEX</span></div></article>
+          <article class="glass treatment-supply-card"><div><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div><div class="treatment-cost-ring treatment-cost-ring--capex" data-donut="reuse-capex" role="img" aria-label="CAPEX cost composition"><span>CAPEX</span></div><div class="treatment-cost-ring treatment-cost-ring--opex" data-donut="reuse-opex" role="img" aria-label="OPEX cost composition"><span>OPEX</span></div></article>
         </section>
 
         <section class="reuse-right-column" aria-label="Reuse metrics" hidden>
@@ -440,7 +440,7 @@
           <div class="production-right-scroll reuse-right-scroll" tabindex="0" aria-label="Reuse metrics list">
             <article class="glass reuse-metrics-card">
               <div class="reuse-safety"><div><strong>5</strong><span>Treated Work Injury Cases<small>(YTD)</small></span></div><div><strong>1</strong><span>Total Work Fatality Cases<small>(YTD)</small></span></div></div>
-              <div class="reuse-bills"><div><h2>Total Reuse Bills</h2><div class="reuse-bill-labels"><span><i class="reuse-issued"></i>Issued</span><span><i class="reuse-metered"></i>Metered</span></div></div><div class="reuse-bill-chart" role="img" aria-label="Reuse bills: 232 issued and 2,456 metered"><div class="reuse-bill-ring"><span>Bills</span></div><div class="reuse-bill-values"><strong><i class="reuse-issued"></i>232</strong><strong><i class="reuse-metered"></i>2,456</strong></div></div></div>
+              <div class="reuse-bills"><div><h2>Total Reuse Bills</h2><div class="reuse-bill-labels"><span><i class="reuse-issued"></i>Issued</span><span><i class="reuse-metered"></i>Metered</span></div></div><div class="reuse-bill-chart" role="img" aria-label="Reuse bills: 232 issued and 2,456 metered"><div class="reuse-bill-ring" data-donut="reuse-bills"><span>Bills</span></div><div class="reuse-bill-values"><strong><i class="reuse-issued"></i>232</strong><strong><i class="reuse-metered"></i>2,456</strong></div></div></div>
               <div class="reuse-connection-grid">
                 <div><strong>2,532</strong><span>Number of Treated Wastewater Reuse Connections</span></div><div><strong>2,532</strong><span>Total Metered Treated Wastewater Reuse Connections</span></div>
                 <div><strong>2,532</strong><span>Total New Reuse Connections</span></div><div><strong>2,532</strong><span>Total Reconnected Reuse Connections</span></div>
@@ -703,12 +703,12 @@
     <script src="./chart-entrance.js?v=1"></script>
     <script src="./production-plants.js?v=production-plant-nudge-20261120d"></script>
     <script src="./transmission.js?v=chart-entrance-1"></script>
-    <script src="./storage.js?v=chart-entrance-1"></script>
-    <script src="./distribution.js?v=chart-entrance-1"></script>
-    <script src="./collection.js?v=chart-entrance-1"></script>
-    <script src="./treatment.js?v=chart-entrance-1"></script>
-    <script src="./reuse.js?v=chart-entrance-1"></script>
-    <script src="./production-charts.js?v=production-tooltip-20261205b"></script>
-    <script src="./app.js?v=production-tooltip-20261205"></script>
+    <script src="./storage.js?v=stage-tooltips-20261205b"></script>
+    <script src="./distribution.js?v=distribution-tooltips-20261205"></script>
+    <script src="./collection.js?v=collection-tooltips-20261205"></script>
+    <script src="./treatment.js?v=treatment-reuse-tooltips-20261205"></script>
+    <script src="./reuse.js?v=treatment-reuse-tooltips-20261205"></script>
+    <script src="./production-charts.js?v=treatment-reuse-ring-top-20261205"></script>
+    <script src="./app.js?v=stage-tooltips-20261205"></script>
   </body>
 </html>

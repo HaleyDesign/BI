@@ -176,7 +176,50 @@ const storageDashboard = (() => {
       animation: false,
       color: ['#1971e5', '#ff5f00'],
       grid: { left: 56, right: 4, top: 10, bottom: 33 },
-      tooltip: { ...tooltipBase, trigger: 'axis', confine: true },
+      // Match the Overview white-card tooltip instead of ECharts' bare default text.
+      tooltip: {
+        ...tooltipBase,
+        trigger: 'axis',
+        // Do not confine the card to this chart/section: it lives on <body> with the max
+        // z-index (tooltipBase) and should float above every dashboard layer.
+        confine: false,
+        // Match Production's right-hand charts: 12px above the cursor, clamped to the
+        // viewport rather than the chart. tooltipTopPosition() clamps against viewSize
+        // (the chart width), which is what pinned the card inside this section. ECharts
+        // adds the chart offset to the returned coordinates, so convert back to
+        // chart-local values before returning.
+        position: (point, _params, _dom, _rect, size) => {
+          const [width, height] = size.contentSize;
+          const bounds = daily.getBoundingClientRect();
+          // The whole dashboard is CSS-scaled on smaller windows: ECharts' point is in
+          // unscaled chart pixels, while bounds and the cursor are viewport pixels.
+          // ECharts applies the same factor to the coordinates we return.
+          const scaleX = bounds.width / (daily.offsetWidth || bounds.width) || 1;
+          const scaleY = bounds.height / (daily.offsetHeight || bounds.height) || 1;
+          const cursorX = bounds.left + point[0] * scaleX;
+          const cursorY = bounds.top + point[1] * scaleY;
+          const edge = 8;
+          const gap = 12;
+          const left = Math.max(edge, Math.min(cursorX - width / 2, window.innerWidth - width - edge));
+          let top = cursorY - height - gap;
+          if (top < edge) top = cursorY + gap;
+          top = Math.max(edge, Math.min(top, window.innerHeight - height - edge));
+          return [(left - bounds.left) / scaleX, (top - bounds.top) / scaleY];
+        },
+        axisPointer: { type: 'line', snap: true, lineStyle: { color: '#ff5f00', width: 1, opacity: .7 } },
+        formatter: (params) => {
+          const items = Array.isArray(params) ? params : [params];
+          if (!items.length) return '';
+          const [year, month, day] = String(items[0].axisValue).split('-');
+          const date = year && month && day ? `${month}/${day}/${year}` : items[0].axisValue;
+          const rows = items.map((item) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+              <span style="color:#6d6d6d"><i style="display:inline-block;width:6px;height:6px;border-radius:2px;background:${item.color};margin-right:5px;vertical-align:0"></i>${item.seriesName}</span>
+              <strong style="white-space:nowrap">${Number(item.value).toFixed(2)}M m³</strong>
+            </div>`).join('');
+          return `<div style="${tooltipStyle}"><div style="color:#6d6d6d">${date}</div>${rows}</div>`;
+        }
+      },
       legend: { bottom: 0, itemWidth: 11, itemHeight: 4, textStyle: { color: '#6d6d6d', fontSize: 10, fontFamily: 'Manrope' } },
       xAxis: { type: 'category', boundaryGap: visible.length === 1, data: visible.map(({ date }) => date),
         axisLabel: { color: '#6d6d6d', fontSize: 10, formatter: formatPeriodShortDate, interval: 4 }, axisTick: { show: false } },
@@ -227,7 +270,12 @@ const storageDashboard = (() => {
     if (!event.target.closest('.storage-tank, #storage-popup, #storage-detail')) closePopup();
     if (!event.target.closest('#storage-alert, #storage-alert-trigger')) closeAlert();
   });
-  rightColumn.querySelector('.production-right-scroll').addEventListener('scroll', closeAlert);
+  rightColumn.querySelector('.production-right-scroll').addEventListener('scroll', () => {
+    closeAlert();
+    // The floating tooltip lives on <body>, so it would otherwise hang in place
+    // when the chart scrolls out from under the cursor.
+    chart?.dispatchAction({ type: 'hideTip' });
+  });
 
   return {
     setActive(active) {
