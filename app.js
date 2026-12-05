@@ -332,6 +332,7 @@ function setDashboardStage(stage) {
   canvas.classList.toggle('is-treatment', isTreatment);
   canvas.classList.toggle('is-reuse', isReuse);
   productionPlants.setActive(isProduction);
+  productionCharts.setActive(isProduction);
   transmissionDashboard.setActive(isTransmission);
   distributionDashboard.setActive(isDistribution);
   collectionDashboard.setActive(isCollection);
@@ -1064,6 +1065,7 @@ function syncViewport() {
   const selectedRegion = mapRegions.find((region) => region.classList.contains('is-selected'));
   if (selectedRegion) positionMapOnRegion(selectedRegion);
   productionPlants.position();
+  productionCharts.resize();
   storageDashboard.resize();
   distributionDashboard.resize();
   collectionDashboard.resize();

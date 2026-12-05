@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f4f4f4" />
     <link rel="icon" href="./assets/icons/house.svg?v=house-20261116a" type="image/svg+xml" />
     <title>Decision Tower | Overview</title>
-    <link rel="stylesheet" href="./styles.css?v=stripe-mask-fix-20261205" />
+    <link rel="stylesheet" href="./styles.css?v=production-tooltip-20261205" />
   </head>
   <body>
     <main id="stage" aria-label="Decision Tower Overview dashboard">
@@ -224,10 +224,10 @@
             <span class="visually-hidden" id="production-filter-status" aria-live="polite"></span>
           </div>
           <div class="production-right-scroll" aria-label="Production metrics list">
-          <article class="glass production-chart-card production-chart-card--volume"><div class="production-chart-heading"><h2>Water Production Volumes <i>PIS</i></h2><small>* Public Only</small></div><div class="production-line-chart"><span class="axis-label axis-label--top">8M</span><span class="axis-label axis-label--bottom">4M (m³)</span><span class="line line--blue"></span><span class="line line--cyan"></span><div class="chart-dates"><span>1/24/2025</span><span>2/24</span><span>3/24</span></div></div><div class="production-legend"><span><i class="legend-blue"></i>Actual Production</span><span><i class="legend-cyan"></i>Exported Volumes</span></div></article>
+          <article class="glass production-chart-card production-chart-card--volume"><div class="production-chart-heading"><h2>Water Production Volumes <i>PIS</i></h2><small>* Public Only</small></div><div class="production-line-chart"><span class="axis-label axis-label--top">8M</span><span class="axis-label axis-label--bottom">4M (m³)</span><span class="line line--blue"></span><span class="line line--cyan"></span><div class="chart-hover" id="production-volume-hover" role="presentation"><span class="chart-hover-pointer"></span></div><div class="chart-dates"><span>1/24/2025</span><span>2/24</span><span>3/24</span></div></div><div class="production-legend"><span><i class="legend-blue"></i>Actual Production</span><span><i class="legend-cyan"></i>Exported Volumes</span></div></article>
           <article class="glass production-chart-card production-utilization-card"><small class="public-only">* Public Only</small><strong>77.9<em>%</em></strong><b class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</b><h2>Water Production Assets Utilization <i>PIS</i></h2><div class="production-utilization-values"><div><strong>714.45M<small>m<sup>3</sup></small></strong><div class="production-trend-badges"><span class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</span><span class="change-badge change-badge--blue"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />15.8M m<sup>3</sup>/d</span></div><span>Designed Capacity <i>PIS</i></span></div><div><strong>556.89M<small>m<sup>3</sup></small></strong><div class="production-trend-badges"><span class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</span></div><span>Actual Production <i>PIS</i></span></div></div></article>
           <article class="glass production-chart-card production-availability-card"><small class="public-only">* Public Only</small><strong>96.5<em>%</em></strong><h2>Water Production Assets Availability <i>PIS</i></h2><div class="availability-row"><div class="availability-group"><div class="mini-donut mini-donut--green"><span>Period<br />Hours</span></div><div class="availability-values"><span><i></i><b>11,450</b><small>Availability Hours</small></span><span><i></i><b>500</b><small>Outage Hours</small></span></div></div><div class="availability-group"><div class="mini-donut mini-donut--orange"><span>Outage<br />Hours</span></div><div class="availability-values"><span><i></i><b>300</b><small>Planned</small></span><span><i></i><b>200</b><small>Maintenance</small></span></div></div></div></article>
-          <article class="glass production-chart-card production-energy-card"><div class="production-chart-heading"><h2>Water Production Services Energy <br />Consumption <i>PIS</i></h2><small>* Public Only</small></div><div class="energy-chart"><span class="energy-line"></span><span class="energy-area"></span><span class="energy-axis">3<br /><br />2<br /><br />1 (kWh)</span><div class="chart-dates"><span>1/24</span><span>2/24</span><span>3/24</span></div></div></article>
+          <article class="glass production-chart-card production-energy-card"><div class="production-chart-heading"><h2>Water Production Services Energy <br />Consumption <i>PIS</i></h2><small>* Public Only</small></div><div class="energy-chart"><span class="energy-line"></span><span class="energy-area"></span><span class="energy-axis">3<br /><br />2<br /><br />1 (kWh)</span><div class="chart-hover" id="production-energy-hover" role="presentation"><span class="chart-hover-pointer"></span></div><div class="chart-dates"><span>1/24</span><span>2/24</span><span>3/24</span></div></div></article>
           </div>
         </section>
 
@@ -708,6 +708,7 @@
     <script src="./collection.js?v=chart-entrance-1"></script>
     <script src="./treatment.js?v=chart-entrance-1"></script>
     <script src="./reuse.js?v=chart-entrance-1"></script>
-    <script src="./app.js?v=production-overview-20261122"></script>
+    <script src="./production-charts.js?v=production-tooltip-20261205"></script>
+    <script src="./app.js?v=production-tooltip-20261205"></script>
   </body>
 </html>
