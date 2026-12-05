@@ -32,6 +32,7 @@ docs/           Page documentation and preview image
 ## Live demo
 
 <!-- PAGES_URL -->
+https://haleydesign.github.io/BI/
 
 ---
 
