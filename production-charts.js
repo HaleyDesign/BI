@@ -73,9 +73,14 @@ const productionCharts = (() => {
 
       const width = tooltip.offsetWidth;
       const height = tooltip.offsetHeight;
-      const left = Math.max(8, Math.min(event.clientX - width / 2, window.innerWidth - width - 8));
+      const edge = 8;
+      const gap = 12; // card sits just above the cursor instead of above the whole chart
+      const left = Math.max(edge, Math.min(event.clientX - width / 2, window.innerWidth - width - edge));
+      let top = event.clientY - height - gap;
+      if (top < edge) top = event.clientY + gap; // no room above: flip below the cursor
+      top = Math.max(edge, Math.min(top, window.innerHeight - height - edge));
       tooltip.style.left = `${left}px`;
-      tooltip.style.top = `${Math.max(8, rect.top - height - 12)}px`;
+      tooltip.style.top = `${top}px`;
 
       pointer.style.left = `${ratio * 100}%`;
       layer.classList.add('is-active');
