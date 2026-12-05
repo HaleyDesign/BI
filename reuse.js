@@ -1,0 +1,110 @@
+const reuseDashboard = (() => {
+  const leftColumn = document.querySelector('.reuse-left-column');
+  const rightColumn = document.querySelector('.reuse-right-column');
+  const geography = document.querySelector('#reuse-geography');
+  const scrollRegion = document.querySelector('.reuse-right-scroll');
+  const chartElements = {
+    energy: document.querySelector('#reuse-energy-chart'),
+    input: document.querySelector('#reuse-input-chart'),
+    volume: document.querySelector('#reuse-volume-chart')
+  };
+  const charts = {};
+  const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // Monthly demonstration records; all three charts use the same date range.
+  const costs = [860,940,1710,1510,1620,1010,1200,1110,1000,1630,1510,1630,1020,1260,1420];
+  const consumption = [2980,3310,5550,4920,5310,3480,4160,3820,3470,5300,4870,5350,3460,4250,4720];
+  const input = [7.1,6.9,6.8,7.5,7.6,7.5,7.3,7.1,7.2,7.5,7.6,7.5,7.4,7.5,7.6];
+  const volume = [6.5,6.3,6.2,6.9,7.0,6.9,6.7,6.5,6.6,6.9,7.0,6.9,6.8,6.9,7.0];
+  const records = costs.map((cost,index) => ({
+    date: new Date(Date.UTC(2024,index,24)).toISOString().slice(0,10),
+    cost, consumption: consumption[index], input: input[index], volume: volume[index]
+  }));
+  let period = { start:'2024-01-24', end:'2025-03-24' };
+
+  function visibleRecords() {
+    return records.filter(row => row.date >= period.start && row.date <= period.end);
+  }
+
+  function emptyGraphic(rows) {
+    return rows.length ? [] : [{type:'text',left:'center',top:'middle',style:{text:'No sample data for this period',fill:'#6d6d6d',font:'10px Manrope, sans-serif'}}];
+  }
+
+  function chartFor(key) {
+    return charts[key] ??= echarts.init(chartElements[key],null,{renderer:'canvas'});
+  }
+
+  function renderEnergy(rows) {
+    const costName = 'Treated Wastewater Reuse Energy Cost';
+    const useName = 'Treated Wastewater Reuse Energy Consumption';
+    chartEntrance.render(chartFor('energy'), {
+      animation:false,
+      textStyle:{fontFamily:'Manrope'},
+      grid:{left:46,right:48,top:10,bottom:64},
+      legend:{bottom:0,left:'center',orient:'vertical',itemGap:6,itemWidth:10,itemHeight:5,textStyle:{fontFamily:'Manrope',fontSize:11,color:'#6d6d6d'},data:[costName,useName]},
+      tooltip:{...tooltipBase,hideDelay:0,trigger:'axis',formatter:params => `<div style="${tooltipStyle}"><div style="color:#6d6d6d">${params[0]?.axisValue || ''}</div>${params.map(item => `<div>${item.marker}${item.seriesIndex === 0 ? 'Energy Cost' : 'Energy Consumption'}: <strong>${Number(item.value).toLocaleString('en-US')} ${item.seriesIndex === 0 ? 'SAR' : 'kWh'}</strong></div>`).join('')}</div>`},
+      xAxis:{type:'category',data:rows.map(row => row.date),axisTick:{show:false},axisLine:{lineStyle:{color:'#999'}},axisLabel:{color:'#6d6d6d',fontFamily:'Manrope',fontSize:9,lineHeight:10,interval:0,rich:{month:{fontSize:9,lineHeight:10},year:{fontSize:6,lineHeight:8,color:'#999'}},formatter:(date,index) => { const month=monthNames[Number(date.slice(5,7))-1]; return index===0 || date.slice(5,7)==='01' ? `{month|${month}}\n{year|${date.slice(0,4)}}` : month; }}},
+      yAxis:[
+        {type:'value',min:0,max:1800,interval:900,axisLabel:{fontSize:11,color:'#6d6d6d',formatter:value=>value===0?'(SAR)0':value},splitLine:{lineStyle:{color:'rgba(109,109,109,.12)'}}},
+        {type:'value',min:0,max:6000,interval:3000,axisLabel:{fontSize:11,color:'#6d6d6d',formatter:value=>value===0?'0(kWh)':value},splitLine:{show:false}}
+      ],
+      graphic:emptyGraphic(rows),
+      series:[
+        {name:costName,type:'bar',yAxisIndex:0,barMaxWidth:18,data:rows.map(row=>row.cost),itemStyle:{color:'#5fc8ff'}},
+        {name:useName,type:'line',yAxisIndex:1,data:rows.map(row=>row.consumption),symbol:'circle',symbolSize:5,lineStyle:{color:'#ff5f00',width:1.5},itemStyle:{color:'#fff',borderColor:'#ff5f00',borderWidth:1.5}}
+      ]
+    },true);
+  }
+
+  function renderTrend(key,rows,color,name) {
+    chartEntrance.render(chartFor(key), {
+      animation:false,
+      grid:{left:2,right:3,top:22,bottom:12},
+      xAxis:{type:'category',show:false,boundaryGap:false,data:rows.map(row=>row.date)},
+      yAxis:{type:'value',show:false,scale:true},
+      tooltip:{...tooltipBase,hideDelay:0,trigger:'axis',axisPointer:{type:'line',lineStyle:{color,type:'dotted',width:1}},formatter:params => {const item=params[0];return item ? `<div style="${tooltipStyle}"><div style="color:#6d6d6d">${item.axisValue}</div><div>${name}</div><strong>${Number(item.value).toFixed(2)}M m³</strong></div>` : ''; }},
+      graphic:emptyGraphic(rows),
+      series:[{name,type:'line',smooth:.42,data:rows.map(row=>row[key]),showSymbol:rows.length===1,symbol:'circle',symbolSize:7,lineStyle:{color,width:1.8},itemStyle:{color:'#fff',borderColor:color,borderWidth:1.5},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:color+'66'},{offset:1,color:color+'00'}])}}]
+    },true);
+  }
+
+  function renderCharts() {
+    if (rightColumn.hidden) return;
+    const rows = visibleRecords();
+    renderEnergy(rows);
+    renderTrend('input',rows,'#1971e5','Input volume into reuse network');
+    renderTrend('volume',rows,'#7855ff','Reused volume of treated wastewater');
+  }
+
+  function close() {
+    Object.values(charts).forEach(chart => chart.dispatchAction({type:'hideTip'}));
+  }
+
+  document.querySelector('#reuse-overview').addEventListener('click',() => {
+    setDashboardStage('overview');
+    document.querySelector('.chain-card--reuse').focus({preventScroll:true});
+  });
+  document.querySelector('#reuse-print').addEventListener('click',() => window.print());
+  document.querySelector('.reuse-alert-card [data-region]').addEventListener('click',event => {
+    event.preventDefault();
+    const region = document.querySelector(`.map-region[data-region="${event.currentTarget.dataset.region}"]`);
+    if (region) zoomToRegion(region);
+  });
+  scrollRegion.addEventListener('scroll',close,{passive:true});
+
+  return {
+    setActive(active) {
+      leftColumn.hidden = rightColumn.hidden = !active;
+      if (active) {
+        renderCharts();
+        Object.values(charts).forEach(chart => chart.resize());
+      } else close();
+    },
+    setRegion(region) {
+      geography.textContent = region ? `Saudi Arabia / ${region}` : 'Saudi Arabia';
+      close();
+    },
+    setPeriod(next) { period = {...next}; renderCharts(); },
+    resize() { if (!rightColumn.hidden) Object.values(charts).forEach(chart => chart.resize()); },
+    close
+  };
+})();

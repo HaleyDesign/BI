@@ -1,0 +1,217 @@
+<svg width="151" height="67" viewBox="0 0 151 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="90 - Working Area - Overview + Production">
+<path d="M-1066 -984.5C-1066 -985.604 -1065.1 -986.5 -1064 -986.5H15098C15099.1 -986.5 15100 -985.605 15100 -984.5V17112.5C15100 17113.6 15099.1 17114.5 15098 17114.5H-1064C-1065.1 17114.5 -1066 17113.6 -1066 17112.5V-984.5Z" fill="#444444"/>
+<path d="M-1064 -986.5V-985.5H15098V-986.5V-987.5H-1064V-986.5ZM15100 -984.5H15099V17112.5H15100H15101V-984.5H15100ZM15098 17114.5V17113.5H-1064V17114.5V17115.5H15098V17114.5ZM-1066 17112.5H-1065V-984.5H-1066H-1067V17112.5H-1066ZM-1064 17114.5V17113.5C-1064.55 17113.5 -1065 17113.1 -1065 17112.5H-1066H-1067C-1067 17114.2 -1065.66 17115.5 -1064 17115.5V17114.5ZM15100 17112.5H15099C15099 17113.1 15098.6 17113.5 15098 17113.5V17114.5V17115.5C15099.7 17115.5 15101 17114.2 15101 17112.5H15100ZM15098 -986.5V-985.5C15098.6 -985.5 15099 -985.052 15099 -984.5H15100H15101C15101 -986.157 15099.7 -987.5 15098 -987.5V-986.5ZM-1064 -986.5V-987.5C-1065.66 -987.5 -1067 -986.156 -1067 -984.5H-1066H-1065C-1065 -985.052 -1064.55 -985.5 -1064 -985.5V-986.5Z" fill="white" fill-opacity="0.1"/>
+<g id="Overview">
+<rect width="1920" height="1080" transform="translate(-314 -745.5)" fill="#F4F4F4"/>
+<g id="Overview_keyIndex_left">
+<foreignObject x="-305" y="-82.5" width="486" height="194"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.5px);clip-path:url(#bgblur_0_0_1_clip_path);height:100%;width:100%"></div></foreignObject><g id="Content / Summary Card" filter="url(#filter0_d_0_1)" data-figma-bg-blur-radius="15">
+<path d="M-290 -51.5C-290 -60.3366 -282.837 -67.5 -274 -67.5H150C158.837 -67.5 166 -60.3366 166 -51.5V80.5C166 89.3365 158.837 96.5 150 96.5H-274C-282.837 96.5 -290 89.3366 -290 80.5V-51.5Z" fill="url(#paint0_linear_0_1)" fill-opacity="0.48" shape-rendering="crispEdges"/>
+<path d="M-274 -66.5H150C158.284 -66.5 165 -59.7843 165 -51.5V80.5C165 88.7843 158.284 95.5 150 95.5H-274C-282.284 95.5 -289 88.7843 -289 80.5V-51.5C-289 -59.7843 -282.284 -66.5 -274 -66.5Z" stroke="url(#paint1_linear_0_1)" style="mix-blend-mode:overlay" stroke-width="2" shape-rendering="crispEdges"/>
+<g id="Frame 1142813915">
+<g id="Frame 1142813839">
+<g id="Chart content">
+<g id="Chart + X-axis">
+<g id="Chart">
+<g clip-path="url(#clip1_0_1)">
+<g id="Line chart 4" clip-path="url(#clip2_0_1)">
+<g id="Area chart node | Carbon Charts Library">
+<rect width="13.6364" height="170" transform="translate(136.364 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer">
+<rect width="13.6364" height="116" transform="translate(136.364 18.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line">
+<path id="Area" d="M149.997 18.501C144.884 18.501 141.475 2.49898 136.361 2.49898V18.501H149.997Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_2" d="M136.359 2.50098C141.609 2.50098 145.109 18.501 150.359 18.501" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_2">
+<rect width="13.6364" height="38" transform="translate(136.364 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_2">
+<rect width="13.6364" height="266" transform="translate(122.727 -131.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_3">
+<rect width="13.6364" height="105" transform="translate(122.727 29.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_3">
+<path id="Area_2" d="M136.361 2.49988C131.248 2.49988 127.839 29.5033 122.725 29.5033H136.361V2.49988Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_4" d="M122.723 29.498C127.973 29.498 131.473 2.49805 136.723 2.49805" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_4">
+<rect width="13.6364" height="134" transform="translate(122.727 -131.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_3">
+<rect width="13.6364" height="170" transform="translate(109.091 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_5">
+<rect width="13.6364" height="105" transform="translate(109.091 29.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_5">
+<path id="Area_3" d="M122.724 29.5012C117.611 29.5012 114.202 9.49872 109.088 9.49872V29.5012H122.724Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_6" d="M109.086 9.50098C114.336 9.50098 117.836 29.501 123.086 29.501" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_6">
+<rect width="13.6364" height="45" transform="translate(109.091 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_4">
+<rect width="13.6364" height="170" transform="translate(95.4546 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_7">
+<rect width="13.6364" height="117" transform="translate(95.4546 17.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_7">
+<path id="Area_4" d="M109.088 9.49927C103.975 9.49927 100.566 17.5003 95.4524 17.5003H109.088V9.49927Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_8" d="M95.4507 17.498C100.701 17.498 104.201 9.49805 109.451 9.49805" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_8">
+<rect width="13.6364" height="45" transform="translate(95.4546 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_5">
+<rect width="13.6364" height="170" transform="translate(81.8181 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_9">
+<rect width="13.6364" height="117" transform="translate(81.8181 17.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_9">
+<path id="Area_5" d="M95.4514 17.5001C90.3379 17.5001 86.9289 16.5 81.8154 16.5V17.5001H95.4514Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_10" d="M81.8132 16.501C87.0632 16.501 90.5632 17.501 95.8132 17.501" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_10">
+<rect width="13.6364" height="52" transform="translate(81.8181 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_6">
+<rect width="13.6364" height="170" transform="translate(68.1819 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_11">
+<rect width="13.6364" height="96" transform="translate(68.1819 38.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_11">
+<path id="Area_6" d="M81.8156 16.4937C76.7021 16.4937 73.2932 38.4964 68.1797 38.4964H81.8156V16.4937Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_12" d="M68.178 38.498C73.428 38.498 76.928 16.498 82.178 16.498" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_12">
+<rect width="13.6364" height="52" transform="translate(68.1819 -35.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_7">
+<rect width="13.6364" height="263" transform="translate(54.5454 -128.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_13">
+<rect width="13.6364" height="96.002" transform="translate(54.5454 38.498)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_13">
+<path id="Area_7" d="M68.1787 38.4984C63.0652 38.4984 59.6562 31.5015 54.5427 31.5015V38.4984H68.1787Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_14" d="M54.5405 31.5029C59.7905 31.5029 63.2905 38.5029 68.5405 38.5029" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_14">
+<rect width="13.6364" height="160.002" transform="translate(54.5454 -128.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_8">
+<rect width="13.6364" height="263" transform="translate(40.9092 -128.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_15">
+<rect width="13.6364" height="88" transform="translate(40.9092 46.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_15">
+<path id="Area_8" d="M54.5429 31.5004C49.4294 31.5004 46.0205 46.5002 40.907 46.5002H54.5429V31.5004Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_16" d="M40.9053 46.5C46.1553 46.5 49.6553 31.5 54.9053 31.5" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_16">
+<rect width="13.6364" height="160.002" transform="translate(40.9092 -128.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_9">
+<rect width="13.6364" height="112" transform="translate(27.2727 22.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_17">
+<rect width="13.6364" height="88" transform="translate(27.2727 46.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_17">
+<path id="Area_9" d="M40.906 46.5005C35.7925 46.5005 32.3835 39.4996 27.27 39.4996V46.5005H40.906Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_18" d="M27.2678 39.501C32.5178 39.501 36.0178 46.501 41.2678 46.501" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_18">
+<rect width="13.6364" height="17" transform="translate(27.2727 22.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_10">
+<rect width="13.6364" height="178" transform="translate(13.6365 -43.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_19">
+<rect width="13.6364" height="95" transform="translate(13.6365 39.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_19">
+<path id="Area_10" d="M27.2697 39.5004C22.1562 39.5004 18.7473 33.4996 13.6338 33.4996V39.5004H27.2697Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_20" d="M13.6316 33.501C18.8816 33.501 22.3816 39.501 27.6316 39.501" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_20">
+<rect width="13.6364" height="77" transform="translate(13.6365 -43.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+<g id="Area chart node | Carbon Charts Library_11">
+<rect width="13.6364" height="178" transform="translate(0 -43.5)" fill="white" style="mix-blend-mode:multiply"/>
+<g id="Resizer_21">
+<rect width="13.6364" height="90" transform="translate(0 44.5)" fill="#FF5F00" fill-opacity="0.3"/>
+</g>
+<g id="Line_21">
+<path id="Area_11" d="M13.6337 33.4991C8.52026 33.4991 5.11128 44.5005 -0.00219727 44.5005H13.6337V33.4991Z" fill="#FF5F00" fill-opacity="0.3"/>
+<path id="Line_22" d="M-0.00390625 44.498C5.24609 44.498 8.74609 33.498 13.9961 33.498" stroke="#FF5F00" stroke-width="1.5"/>
+</g>
+<g id="Resizer_22">
+<rect width="13.6364" height="77" transform="translate(0 -43.5)" fill="white" style="mix-blend-mode:multiply"/>
+</g>
+</g>
+</g>
+<g id="Chart background">
+<g id="Horizontal grid lines">
+<rect width="150" height="66" transform="translate(0 0.5)" fill="white" fill-opacity="0.01" style="mix-blend-mode:multiply"/>
+<g id="Grid line 3">
+<path id="Line start" d="M0 33.5H150" stroke="#F4F4F4"/>
+</g>
+<g id="Grid line 2">
+<path id="Line start_2" d="M0 66.5H150" stroke="#F4F4F4"/>
+</g>
+</g>
+<path id="Bottom grid line" d="M0 66.5H150" stroke="#8D8D8D" stroke-linecap="square"/>
+</g>
+</g>
+<path d="M150 0.5H150.5V0H150V0.5ZM0 0.5V1H150V0.5V0H0V0.5ZM150 0.5H149.5V66.5H150H150.5V0.5H150Z" fill="#F4F4F4"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-305" y="-82.5" width="486" height="194" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_0_1_clip_path" transform="translate(305 82.5)"><path d="M-290 -51.5C-290 -60.3366 -282.837 -67.5 -274 -67.5H150C158.837 -67.5 166 -60.3366 166 -51.5V80.5C166 89.3365 158.837 96.5 150 96.5H-274C-282.837 96.5 -290 89.3366 -290 80.5V-51.5Z"/>
+</clipPath><linearGradient id="paint0_linear_0_1" x1="-363.903" y1="-93.5138" x2="-223.009" y2="282.737" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E0E0E0"/>
+<stop offset="0.197917" stop-color="#ECECEC"/>
+<stop offset="0.375" stop-color="white"/>
+<stop offset="0.609375" stop-color="white" stop-opacity="0.98"/>
+<stop offset="0.807292" stop-color="#F2F2F2"/>
+<stop offset="1" stop-color="#E1E1E1"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1" x1="-198.8" y1="-62.5303" x2="-142.289" y2="160.862" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.537367" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.77"/>
+</linearGradient>
+<clipPath id="clip1_0_1">
+<path d="M0 0.5H150V66.5H0V0.5Z" fill="white"/>
+</clipPath>
+<clipPath id="clip2_0_1">
+<rect width="150" height="170" fill="white" transform="translate(0 -35.5)"/>
+</clipPath>
+</defs>
+</svg>

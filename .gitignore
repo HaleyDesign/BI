@@ -1,0 +1,13 @@
+.DS_Store
+**/.DS_Store
+
+# Local backup / work-in-progress archive (not part of the shipped dashboard)
+/动态大屏副本存档/
+
+# Design references and QA screenshots kept locally; only View.png and overview.svg are runtime assets
+/*.png
+!View.png
+/*.jpg
+/*.jpeg
+/*.svg
+!overview.svg

@@ -1,0 +1,25 @@
+<svg width="702" height="990" viewBox="0 0 702 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="702" height="990" fill="#F5F5F5"/>
+<g id="03 Facilities - Treatment Plant - Info" clip-path="url(#clip0_0_1)">
+<rect width="1920" height="1080" transform="translate(0 -90)" fill="#F4F4F4"/>
+<g id="Facility_map">
+<g id="Rectangle 1" filter="url(#filter0_f_0_1)">
+<path d="M698 4H0V1036H698V4Z" fill="url(#paint0_linear_0_1)"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_1" x="-4" y="0" width="706" height="1040" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_0_1"/>
+</filter>
+<linearGradient id="paint0_linear_0_1" x1="698" y1="541.544" x2="-9.77709e-06" y2="541.544" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6F6F6" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="clip0_0_1">
+<rect width="1920" height="1080" fill="white" transform="translate(0 -90)"/>
+</clipPath>
+</defs>
+</svg>

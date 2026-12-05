@@ -1,0 +1,20 @@
+<svg width="36" height="43" viewBox="0 0 36 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="[TEMP EXPORT STAGING] Value Chain icons">
+<g id="dt_stage_06.svg">
+<path id="Polygon 7" opacity="0.4" d="M22.3593 16.692C25.5736 19.0915 25.5736 23.9085 22.3593 26.308L14.2127 32.3897C9.74822 35.7225 3.62901 31.3887 5.29107 26.0711C6.22137 23.0947 6.22137 19.9053 5.29107 16.9289C3.62901 11.6113 9.74822 7.27746 14.2127 10.6103L22.3593 16.692Z" fill="url(#paint0_linear_40000032_63395)"/>
+<path id="Polygon 11" opacity="0.6" d="M29.5595 16.692C32.7738 19.0915 32.7738 23.9085 29.5595 26.308L21.4129 32.3897C16.9484 35.7225 10.8292 31.3887 12.4913 26.0711C13.4216 23.0947 13.4216 19.9053 12.4913 16.9289C10.8292 11.6113 16.9484 7.27746 21.4129 10.6103L29.5595 16.692Z" fill="url(#paint1_linear_40000032_63395)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_40000032_63395" x1="3.3598" y1="21.5" x2="27.3118" y2="21.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1971E5" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#1971E5" stop-opacity="0.15"/>
+<stop offset="1" stop-color="#1971E5" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint1_linear_40000032_63395" x1="10.56" y1="21.5" x2="34.512" y2="21.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1971E5" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#1971E5" stop-opacity="0.15"/>
+<stop offset="1" stop-color="#1971E5" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>

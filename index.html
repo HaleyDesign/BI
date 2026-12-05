@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f4f4" />
+    <link rel="icon" href="./assets/icons/house.svg?v=house-20261116a" type="image/svg+xml" />
+    <title>Decision Tower | Overview</title>
+    <link rel="stylesheet" href="./styles.css?v=shared-crumb-20261122" />
+  </head>
+  <body>
+    <main id="stage" aria-label="Decision Tower Overview dashboard">
+      <div class="canvas">
+        <div class="map" aria-label="Saudi Arabia regional map">
+          <div class="map-content" id="map-content">
+            <div class="map-geography" id="map-geography">
+            <img class="map-mask" src="./overview.svg" alt="" aria-hidden="true" />
+            <div class="map-mask-fade map-mask-fade--left" aria-hidden="true">
+              <img src="./assets/map/figma-mask/map-mask-left.svg" alt="" />
+            </div>
+            <div class="map-mask-fade map-mask-fade--right" aria-hidden="true">
+              <img src="./assets/map/figma-mask/map-mask-right.svg" alt="" />
+            </div>
+            <div class="map-regions" aria-label="Select a region">
+              <button class="map-region" style="--x:0px;--y:131px;--w:202px;--h:179px;--hover-image:url('./assets/map/hover/Tabuk.svg')" data-region="Tabuk" aria-label="Zoom to Tabuk"><img src="./assets/map/Tabuk.svg" alt="" /></button>
+              <button class="map-region" style="--x:10px;--y:16px;--w:255px;--h:151px;--hover-image:url('./assets/map/hover/Al Jawf.svg')" data-region="Al Jawf" aria-label="Zoom to Al Jawf"><img src="./assets/map/Al Jawf.svg" alt="" /></button>
+              <button class="map-region" style="--x:119px;--y:1px;--w:308px;--h:194px;--hover-image:url('./assets/map/hover/Northern Borders.svg')" data-region="Northern Borders" aria-label="Zoom to Northern Borders"><img src="./assets/map/Northern Borders.svg" alt="" /></button>
+              <button class="map-region" style="--x:159px;--y:136px;--w:209px;--h:145px;--hover-image:url('./assets/map/hover/Hail.svg')" data-region="Ha'il" aria-label="Zoom to Ha'il"><img src="./assets/map/Ha'il.svg" alt="" /></button>
+              <button class="map-region" style="--x:80px;--y:196px;--w:192px;--h:195px;--hover-image:url('./assets/map/hover/Madinah.svg')" data-region="Madinah" aria-label="Zoom to Madinah"><img src="./assets/map/Madinah.svg" alt="" /></button>
+              <button class="map-region" style="--x:146px;--y:332px;--w:181px;--h:225px;--hover-image:url('./assets/map/hover/Makkah.svg')" data-region="Makkah" aria-label="Zoom to Makkah"><img src="./assets/map/Makkah.svg" alt="" /></button>
+              <button class="map-region" style="--x:246px;--y:199px;--w:124px;--h:109px;--hover-image:url('./assets/map/hover/Al Qassim.svg')" data-region="Al Qassim" aria-label="Zoom to Al Qassim"><img src="./assets/map/Al Qassim.svg" alt="" /></button>
+              <button class="map-region" style="--x:266px;--y:191px;--w:228px;--h:324px;--hover-image:url('./assets/map/hover/Riyadh.svg')" data-region="Riyadh" aria-label="Zoom to Riyadh"><img src="./assets/map/Riyadh.svg" alt="" /></button>
+              <button class="map-region" style="--x:372px;--y:127px;--w:384px;--h:469px;--hover-image:url('./assets/map/hover/Ash Sharqiyah.svg')" data-region="Ash Sharqiyah" aria-label="Zoom to Ash Sharqiyah"><img src="./assets/map/Ash Sharqiyah.svg" alt="" /></button>
+              <button class="map-region" style="--x:223px;--y:456px;--w:46px;--h:55px;--hover-image:url('./assets/map/hover/Al Bahah.svg')" data-region="Al Bahah" aria-label="Zoom to Al Bahah"><img src="./assets/map/Al Bahah.svg" alt="" /></button>
+              <button class="map-region" style="--x:244px;--y:448px;--w:114px;--h:135px;--hover-image:url('./assets/map/hover/Asir.svg')" data-region="Asir" aria-label="Zoom to Asir"><img src="./assets/map/Asir.svg" alt="" /></button>
+              <button class="map-region" style="--x:325px;--y:503px;--w:148px;--h:99px;--hover-image:url('./assets/map/hover/Najran.svg')" data-region="Najran" aria-label="Zoom to Najran"><img src="./assets/map/Najran.svg" alt="" /></button>
+              <button class="map-region" style="--x:251px;--y:549px;--w:64px;--h:75px;--hover-image:url('./assets/map/hover/Jazan.svg')" data-region="Jazan" aria-label="Zoom to Jazan"><img src="./assets/map/Jazan.svg" alt="" /></button>
+            </div>
+            <div class="map-region-labels" aria-hidden="true">
+              <span style="--x:379.13px;--y:359.13px;--w:67.38px">Riyadh</span>
+              <span style="--x:220.51px;--y:402.81px;--w:63.17px">Makkah</span>
+              <span style="--x:162.95px;--y:291.49px;--w:89.84px">Madinah</span>
+              <span style="--x:582.67px;--y:412.67px;--w:115.11px">Ash Sharqiyah</span>
+              <span style="--x:287.89px;--y:239.35px;--w:70.19px">Al Qassim</span>
+              <span style="--x:244px;--y:182px;--w:27px">Ha'il</span>
+              <span style="--x:60.48px;--y:164.67px;--w:49.13px">Tabuk</span>
+              <span style="--x:257px;--y:119px;--w:103px">Northern Borders</span>
+              <span style="--x:262.62px;--y:571.9px;--w:42.11px">Jazan</span>
+              <span style="--x:383.34px;--y:535.26px;--w:51.94px">Najran</span>
+              <span style="--x:216px;--y:466px;--w:51px">Al Bahah</span>
+              <span style="--x:137.69px;--y:92.81px;--w:58.96px">Al Jawf</span>
+              <span style="--x:290px;--y:501px;--w:24px">Asir</span>
+            </div>
+            <div class="map-markers">
+            <img class="marker transmission" style="left:736px;top:382px" src="./assets/markers/dt_transmission_location.png" />
+            <img class="marker transmission" style="left:762px;top:444px" src="./assets/markers/dt_transmission_location.png" />
+            <img class="marker transmission" style="left:774px;top:495px" src="./assets/markers/dt_transmission_location.png" />
+            <img class="marker transmission" style="left:864px;top:619px" src="./assets/markers/dt_transmission_location.png" />
+            <img class="marker transmission" style="left:1111px;top:276px" src="./assets/markers/dt_transmission_location.png" />
+            <img class="marker transmission" style="left:1135px;top:314px" src="./assets/markers/dt_transmission_location.png" />
+            <img class="marker transmission" style="left:1159px;top:346px" src="./assets/markers/dt_transmission_location.png" />
+            <img class="marker plant" style="left:1020px;top:308px" src="./assets/markers/dt_plant_marker_default.png" />
+            <img class="marker plant" style="left:1115px;top:495px" src="./assets/markers/dt_plant_marker_selected.png" />
+            <img class="marker plant" style="left:993px;top:567px" src="./assets/markers/dt_plant_marker_default.png" />
+            </div>
+            <div class="production-plant-layer" id="production-plant-layer" aria-label="Production plants" hidden></div>
+            <div class="production-plant-layer" id="storage-tank-layer" aria-label="Strategic storage facilities" hidden></div>
+            <div class="transmission-map-layer" id="transmission-map-layer" aria-label="Transmission pipelines and city gates" hidden>
+              <img class="transmission-pipeline-network" src="./assets/map/transmission/pipeline-network.svg" alt="" />
+              <div class="transmission-gates"></div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="left-column overview-left-column" aria-label="Overview indicators">
+          <div class="crumb-row">
+            <div class="icon-button"><img src="./assets/icons/house.svg?v=house-20261116a" /></div>
+            <div class="crumb" id="overview-crumb">Overview</div>
+          </div>
+          <div class="crumb-row geography">
+            <div class="icon-button"><img src="./assets/icons/map-pin.svg?v=map-pin-20261116b" /></div>
+            <div class="crumb">Saudi Arabia</div>
+          </div>
+
+          <article class="glass cost-card">
+            <div><strong>48.00M</strong><small>SAR</small><label>Cost of Water Services</label></div>
+            <div><strong>360.00M</strong><small>SAR</small><label>Water Cost Passthroughs</label></div>
+          </article>
+
+          <article class="glass supply-card">
+            <div class="supply-volume"><strong>18.30Mm<sup>3</sup></strong><label>Supply Volume</label><span>Planning</span></div>
+            <div class="donut" id="opex-chart" role="img" aria-label="OPEX annual cost breakdown"></div>
+            <div class="opex">
+              <span><span>Annual energy cost</span><b>219.00</b></span>
+              <span><span>Annual labor cost</span><b>312.00</b></span>
+              <span><span>Annual O&amp;M cost</span><b>192.00</b></span>
+              <span><span>Annual G&amp;A cost</span><b>615.00</b></span>
+              <span><span>Annual other costs</span><b>718.00</b></span>
+            </div>
+          </article>
+
+          <article class="glass utilization-card">
+            <div class="card-title">Assets Utilization</div>
+            <div class="utilization-values">
+              <div><img src="./assets/icons/dt_assets_utilization_icon_01.svg"/><strong>95.0<small>%</small></strong></div>
+              <div><img src="./assets/icons/dt_assets_utilization_icon_02.svg"/><strong>94.0<small>%</small></strong></div>
+              <div><img src="./assets/icons/dt_assets_utilization_icon_03.svg"/><strong>96.0<small>%</small></strong></div>
+            </div>
+            <div class="utilization-labels"><span>Desalination <i>PIS</i></span><span>Purification <i>PIS</i></span><span>Treatment <i>PIS</i></span></div>
+          </article>
+
+          <article class="glass production-card">
+            <div class="card-title">Water Production</div>
+            <div class="production-values"><div><strong>990.00M<small>m<sup>3</sup></small></strong><label>Designed Capacity <i>PIS</i></label></div><div><strong>998.98M<small>m<sup>3</sup></small></strong><label>Actual Production <i>PIS</i></label></div></div>
+          </article>
+
+          <article class="glass storage-card">
+            <div class="card-title">Strategic Storage <i>PIS</i></div>
+            <div class="storage-meta"><span>Data updated by 23:00 03/24/2025</span><span>Trends over the past 30 days</span></div>
+            <div class="storage-content">
+              <div class="storage-ring chart-interactive" id="storage-chart" role="img" aria-label="Strategic storage utilization, 80.8 percent" tabindex="0"></div>
+              <div class="storage-numbers"><span>Actual&nbsp;&nbsp; <b>20.34M<small>m<sup>3</sup></small></b></span><span>Designed&nbsp;&nbsp; <b>20.62M<small>m<sup>3</sup></small></b></span></div>
+              <div class="trend"><div class="axis"><span>25</span><span>20</span><span>15 (m<sup>3</sup>)</span></div><div class="trend-chart chart-interactive" id="storage-trend" role="img" aria-label="Storage trend over the past 30 days" tabindex="0"></div><div class="dates"><span>3/4</span><span>3/14</span><span>3/24</span></div></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="alert glass" aria-label="High priority alert">
+          <div class="alert-title"><div class="priority"><span>「</span><img src="./assets/icons/dt_icon_alert_priority.svg"/><b>High Priority</b><span>」</span></div><strong>High Temperature</strong><button class="close" type="button" aria-label="Close alert"><img src="./assets/icons/x.svg" alt=""/></button></div>
+          <div class="alert-row"><span>Temperature <em>&gt;45 °C</em> : <em>Disaster level - Red Alert.</em></span><time>12:45 18-Jan-2025</time></div>
+          <div class="alert-row detail"><span>High Temperature in <a href="#map" data-region="Northern Borders">Northern Borders</a>, possible water contamination. （Different baseline base on different region.）</span><span>Data Source: Meteorological API</span></div>
+        </section>
+
+        <section class="region-modal glass" id="region-modal" role="dialog" aria-modal="false" aria-labelledby="region-modal-title" aria-hidden="true" hidden>
+          <div class="region-modal__titlebar">
+            <div class="region-modal__heading">
+              <h2 id="region-modal-title">Water Supply Connections By Region</h2>
+              <span class="region-modal__info" aria-hidden="true">i</span>
+            </div>
+            <button class="region-modal__close" id="region-modal-close" type="button" aria-label="Close region data table"><img src="./assets/icons/x.svg" alt="" /></button>
+          </div>
+          <div class="region-modal__table-wrap">
+            <table class="region-modal__table">
+              <thead>
+                <tr><th scope="col">Region</th><th scope="col">Residential</th><th scope="col">Governmental</th><th scope="col">Commercial</th></tr>
+              </thead>
+              <tbody id="region-modal-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="right-column overview-right-column" aria-label="Regional service metrics">
+          <div class="date-row"><button class="period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2025 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt=""/></button><div class="icon-button"><img src="./assets/icons/dt_icon_printer.svg"/></div></div>
+          <article class="glass metric-card" data-metric-title="Wastewater Collection Connections" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle Waste Water Collection Connections card highlight"><h2>Waste Water Collection Connections</h2><div class="metric-triple"><div><strong>96.00M</strong><span><i class="blue"></i>Residential</span></div><div><strong>64.00M</strong><span><i class="cyan"></i>Governmental</span></div><div><strong>105.00M</strong><span><i class="orange"></i>Commercial</span></div></div></article>
+          <article class="glass metric-card" data-metric-title="Water Supply Connections" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle Water Supply Connections card highlight"><h2>Water Supply Connections</h2><div class="metric-triple"><div><strong>65.00M</strong><span><i class="blue"></i>Residential</span></div><div><strong>50.00M</strong><span><i class="cyan"></i>Governmental</span></div><div><strong>8.50M</strong><span><i class="orange"></i>Commercial</span></div></div></article>
+          <article class="glass metric-card" data-metric-title="Consumption per Meter" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle Consumption per Meter card highlight"><h2>Consumption per Meter</h2><div class="metric-triple"><div><strong>8.00M</strong><span><i class="blue"></i>Residential</span></div><div><strong>7.20M</strong><span><i class="cyan"></i>Governmental</span></div><div><strong>7.20M</strong><span><i class="orange"></i>Commercial</span></div></div></article>
+          <article class="glass metric-card coverage" data-metric-title="Population Coverage" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle Population Coverage card highlight"><h2>Population Coverage</h2><div class="metric-double"><div><strong>88.0<small>%</small></strong><span>Water Coverage</span></div><div><strong>76.0<small>%</small></strong><span>Waste Water Coverage</span></div></div></article>
+          <article class="glass metric-card availability" data-metric-title="Water Supply Availability" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle Water Supply Availability card highlight"><div class="metric-double"><div><strong>22.5<small>hrs/day</small></strong><span>Average Water Supply Time</span></div><div><strong>30</strong><span>Effective Readings per Meter</span></div></div></article>
+        </section>
+
+        <section class="production-left-column" aria-label="Production indicators" hidden>
+          <div class="crumb-row">
+            <div class="icon-button"><img src="./assets/icons/house.svg?v=house-20261116a" /></div>
+            <div class="crumb"><button type="button" class="distribution-crumb-link" id="production-overview">Overview</button><span class="crumb-separator">/</span><strong>Production</strong></div>
+          </div>
+          <div class="crumb-row geography">
+            <div class="icon-button"><img src="./assets/icons/map-pin.svg?v=map-pin-20261116b" /></div>
+            <div class="crumb">Saudi Arabia</div>
+          </div>
+
+          <article class="glass production-kpi-card production-kpi-card--cost">
+            <div><strong>3.00B<small>SAR</small></strong><span>Net Operating Cost</span></div>
+            <div><strong>500.00M<small>SAR</small></strong><span>Capital Servicing Cost</span></div>
+            <div><strong>1,332.00<small>SAR</small></strong><span>Water Production Services Energy Cost</span></div>
+          </article>
+          <article class="glass production-kpi-card production-kpi-card--assets">
+            <div><b class="kpi-icon"><img src="./assets/icons/dt_icon_circle_dollar_sign.svg" alt="" /></b><strong>80.00B<small>SAR</small></strong><span>Net Book Value of Water Production Assets</span></div>
+            <div><b class="kpi-icon"><img src="./assets/icons/dt_icon_circle_dollar_sign.svg" alt="" /></b><strong>1.21B<small>SAR</small></strong><span>Cost of Water Procured</span></div>
+          </article>
+          <article class="glass production-quality-card">
+            <h2>Water Meeting Quality Standards</h2>
+            <div class="production-quality-grid">
+              <div class="production-quality-column">
+                <div class="production-quality-row"><span>pH level :</span><div><b>0.004</b><i></i></div></div>
+                <div class="production-quality-row"><span>Alkilanity :</span><div><b>1.405</b><i></i></div></div>
+                <div class="production-quality-row"><span>Turbidity :</span><div><b>6.200</b><i></i></div></div>
+                <div class="production-quality-row"><span>Temperature :</span><div><b>12.300</b><i></i></div></div>
+              </div>
+              <div class="production-quality-column">
+                <div class="production-quality-row"><span>Chlorine :</span><div><b>-0.006</b><i></i></div></div>
+                <div class="production-quality-row"><span>Conductivity :</span><div><b>402.339</b><i></i></div></div>
+                <div class="production-quality-row"><span>TDS:</span><div><b>0.442</b><i></i></div></div>
+              </div>
+            </div>
+          </article>
+          <article class="glass production-supply-card">
+            <div class="production-supply-value"><strong>12.30M<small>m<sup>3</sup></small></strong><span>Supply Volume</span></div>
+            <div class="production-donut"><span>OPEX</span></div>
+            <div class="production-opex"><span>Annual energy cost <b>128.00</b></span><span>Annual labor cost <b>136.21</b></span><span>Annual O&amp;M cost <b>138.32</b></span><span>Annual G&amp;A cost <b>328.41</b></span><span>Annual other costs <b>456.98</b></span></div>
+          </article>
+          <article class="glass production-safety-card"><div><strong>5</strong><span>Work Injury Cases <small>(YTD)</small></span></div><div><strong>1</strong><span>Work Fatality Cases <small>(YTD)</small></span></div></article>
+        </section>
+
+        <section class="production-right-column" aria-label="Production metrics" hidden>
+          <div class="date-row"><button class="period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2025 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><div class="icon-button"><img src="./assets/icons/dt_icon_printer.svg" /></div></div>
+          <div class="production-filter-row" id="production-filters" data-applied-scope="public" data-applied-type="all">
+            <div class="production-filter-select">
+              <button class="production-filter-trigger" id="production-scope-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">Public <span><img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></span></button>
+              <div class="production-filter-menu" role="listbox" aria-label="Plant ownership" hidden>
+                <button type="button" role="option" aria-selected="true" data-scope="public">Public</button>
+                <button type="button" role="option" aria-selected="false" data-scope="private">Private</button>
+              </div>
+            </div>
+            <div class="production-filter-select">
+              <button class="production-filter-trigger" id="production-type-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">All <span><img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></span></button>
+              <div class="production-filter-menu" role="listbox" aria-label="Plant type" hidden>
+                <button type="button" role="option" aria-selected="true" data-type="all">All</button>
+                <button type="button" role="option" aria-selected="false" data-type="desalination">Desalination</button>
+                <button type="button" role="option" aria-selected="false" data-type="purification">Purification</button>
+              </div>
+            </div>
+            <button class="production-filter-go" id="production-filter-go" type="button" aria-label="Apply production filters">GO</button>
+            <span class="visually-hidden" id="production-filter-status" aria-live="polite"></span>
+          </div>
+          <div class="production-right-scroll" aria-label="Production metrics list">
+          <article class="glass production-chart-card production-chart-card--volume"><div class="production-chart-heading"><h2>Water Production Volumes <i>PIS</i></h2><small>* Public Only</small></div><div class="production-line-chart"><span class="axis-label axis-label--top">8M</span><span class="axis-label axis-label--bottom">4M (m³)</span><span class="line line--blue"></span><span class="line line--cyan"></span><div class="chart-dates"><span>1/24/2025</span><span>2/24</span><span>3/24</span></div></div><div class="production-legend"><span><i class="legend-blue"></i>Actual Production</span><span><i class="legend-cyan"></i>Exported Volumes</span></div></article>
+          <article class="glass production-chart-card production-utilization-card"><small class="public-only">* Public Only</small><strong>77.9<em>%</em></strong><b class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</b><h2>Water Production Assets Utilization <i>PIS</i></h2><div class="production-utilization-values"><div><strong>714.45M<small>m<sup>3</sup></small></strong><div class="production-trend-badges"><span class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</span><span class="change-badge change-badge--blue"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />15.8M m<sup>3</sup>/d</span></div><span>Designed Capacity <i>PIS</i></span></div><div><strong>556.89M<small>m<sup>3</sup></small></strong><div class="production-trend-badges"><span class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</span></div><span>Actual Production <i>PIS</i></span></div></div></article>
+          <article class="glass production-chart-card production-availability-card"><small class="public-only">* Public Only</small><strong>96.5<em>%</em></strong><h2>Water Production Assets Availability <i>PIS</i></h2><div class="availability-row"><div class="availability-group"><div class="mini-donut mini-donut--green"><span>Period<br />Hours</span></div><div class="availability-values"><span><i></i><b>11,450</b><small>Availability Hours</small></span><span><i></i><b>500</b><small>Outage Hours</small></span></div></div><div class="availability-group"><div class="mini-donut mini-donut--orange"><span>Outage<br />Hours</span></div><div class="availability-values"><span><i></i><b>300</b><small>Planned</small></span><span><i></i><b>200</b><small>Maintenance</small></span></div></div></div></article>
+          <article class="glass production-chart-card production-energy-card"><div class="production-chart-heading"><h2>Water Production Services Energy <br />Consumption <i>PIS</i></h2><small>* Public Only</small></div><div class="energy-chart"><span class="energy-line"></span><span class="energy-area"></span><span class="energy-axis">3<br /><br />2<br /><br />1 (kWh)</span><div class="chart-dates"><span>1/24</span><span>2/24</span><span>3/24</span></div></div></article>
+          </div>
+        </section>
+
+        <section class="storage-left-column" aria-label="Strategic Storage indicators" hidden>
+          <div class="crumb-row"><div class="icon-button"><img src="./assets/icons/house.svg" alt="" /></div><div class="crumb storage-crumb"><button type="button" class="transmission-crumb-link" id="storage-overview">Overview</button><span class="crumb-separator">/</span><strong>Storage</strong></div></div>
+          <div class="crumb-row"><div class="icon-button"><img src="./assets/icons/map-pin.svg" alt="" /></div><div class="crumb" id="storage-geography">Saudi Arabia</div></div>
+          <article class="glass production-kpi-card production-kpi-card--cost">
+            <div><strong>3.00B<small>SAR</small></strong><span>Net Operating Cost</span></div>
+            <div><strong>500.00M<small>SAR</small></strong><span>Capital Servicing Cost</span></div>
+            <div><strong>960.00M<small>SAR/m³</small></strong><span>Average Total Cost of Strategic Storage</span></div>
+          </article>
+          <article class="glass production-kpi-card production-kpi-card--assets storage-assets">
+            <div><b class="kpi-icon"><img src="./assets/icons/dt_icon_circle_dollar_sign.svg" alt="" /></b><strong>1.20B<small>SAR</small></strong><span>Net Book Value of Strategic Storage Assets</span></div>
+          </article>
+          <article class="glass production-supply-card">
+            <div class="production-supply-value"><strong>18.30<small>Mn m³</small></strong><span>Supply Volume</span></div>
+            <div class="production-donut"><span>OPEX</span></div>
+            <div class="production-opex"><span>Annual energy cost <b>128</b></span><span>Annual labor cost <b>136</b></span><span>Annual O&amp;M cost <b>138</b></span><span>Annual G&amp;A cost <b>328</b></span><span>Annual other costs <b>456</b></span></div>
+          </article>
+          <article class="glass production-quality-card">
+            <h2>Water Meeting Quality Standards</h2>
+            <div class="production-quality-grid">
+              <div class="production-quality-column">
+                <div class="production-quality-row"><span>pH level :</span><div><b>0.004</b><i></i></div></div>
+                <div class="production-quality-row"><span>Alkalinity :</span><div><b>1.405</b><i></i></div></div>
+                <div class="production-quality-row"><span>Turbidity :</span><div><b>6.200</b><i></i></div></div>
+                <div class="production-quality-row"><span>Temperature :</span><div><b>12.300</b><i></i></div></div>
+              </div>
+              <div class="production-quality-column">
+                <div class="production-quality-row"><span>Chlorine :</span><div><b>-0.006</b><i></i></div></div>
+                <div class="production-quality-row"><span>Conductivity :</span><div><b>402.339</b><i></i></div></div>
+                <div class="production-quality-row"><span>TDS :</span><div><b>0.442</b><i></i></div></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="storage-right-column" aria-label="Strategic Storage metrics" hidden>
+          <div class="date-row"><button class="period-trigger storage-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><button type="button" class="icon-button" id="storage-print" aria-label="Print Storage dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button></div>
+          <div class="production-right-scroll" tabindex="0" aria-label="Storage metrics list">
+            <article class="glass production-chart-card storage-headline">
+              <div class="storage-stat"><strong>16.42M<small>m³/d</small></strong><div class="storage-stat-badges"><span class="change-badge change-badge--blue"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />16.32M m³/d</span></div><span>Designed Capacity</span></div>
+              <div class="storage-stat"><div class="storage-quantity"><strong>13.36M<small>m³/d</small></strong><button type="button" id="storage-alert-trigger" aria-label="Storage capacity alert" aria-expanded="false" aria-controls="storage-alert"><img src="./assets/markers/storage/alert.svg" alt="" /></button></div><div class="storage-stat-badges"><span class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-464.1k</span><span class="change-badge change-badge--blue"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />24M m³/d</span></div><span>Storage Quantity</span></div>
+              <div class="storage-stat"><strong>87.0<small>%</small></strong><div class="storage-stat-badges"><span class="change-badge"><img src="./assets/icons/dt_icon_trend_down.svg" alt="" />-2.3%</span></div><span>Storage Ratio</span></div>
+              <div class="storage-stat"><strong>2.3<small>days</small></strong><div class="storage-stat-badges"><span class="change-badge change-badge--blue"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />2.7 Days</span></div><span>Strategic Storage</span></div>
+            </article>
+            <article class="glass production-chart-card storage-daily-card"><h2>Daily Storage Amount</h2><div id="storage-daily-chart" role="img" aria-label="Daily stock quantity, designed capacity and recommended level"></div></article>
+            <article class="glass production-chart-card storage-count-card"><strong>538</strong><h2>Number of Tanks</h2></article>
+            <article class="glass production-chart-card production-availability-card storage-availability"><strong>96.5<em>%</em></strong><h2>Strategic Storage Assets Availability</h2><div class="availability-row"><div class="availability-group"><div class="mini-donut mini-donut--green"><span>Period<br />Hours</span></div><div class="availability-values"><span><i></i><b>11,450</b><small>Availability Hours</small></span><span><i></i><b>500</b><small>Outage Hours</small></span></div></div><div class="availability-group"><div class="mini-donut mini-donut--orange"><span>Outage<br />Hours</span></div><div class="availability-values"><span><i></i><b>300</b><small>Planned</small></span><span><i></i><b>200</b><small>Maintenance</small></span></div></div></div></article>
+          </div>
+        </section>
+
+        <div class="storage-alert" id="storage-alert" role="status" hidden><strong>Alert Message</strong><div>Current storage capacity is below the recommended level of <b>24.00M m³</b>.</div></div>
+        <section class="plant-popup storage-popup" id="storage-popup" role="dialog" aria-labelledby="storage-popup-name" hidden>
+          <div class="plant-popup-card glass">
+            <div class="plant-popup-photo"><img src="./assets/markers/storage/tank-photo.png" alt="" /></div>
+            <button class="plant-close" type="button" aria-label="Close storage summary"><img src="./assets/icons/x.svg" alt="" /></button>
+            <div class="plant-popup-heading"><h2 id="storage-popup-name"></h2><span class="plant-status"></span></div>
+            <p class="plant-popup-location"></p>
+            <div class="plant-popup-actions"><button type="button" id="storage-open-detail"><img src="./View.png" alt="" />View More Detail</button></div>
+          </div>
+          <img class="plant-popup-pointer" src="./assets/markers/production/popup-pointer.svg" alt="" />
+        </section>
+        <section class="plant-inspector glass storage-detail" id="storage-detail" role="dialog" aria-labelledby="storage-detail-name" hidden>
+          <h2 id="storage-detail-name"></h2>
+          <button class="plant-close" type="button" aria-label="Close storage details"><img src="./assets/icons/x.svg" alt="" /></button>
+          <div class="plant-inspector-body">
+            <p class="plant-demo-label">Demo data</p>
+            <h3>Tank Basic Information</h3>
+            <dl class="plant-detail-fields" id="storage-detail-fields"></dl>
+          </div>
+        </section>
+
+        <section class="distribution-left-column" aria-label="Distribution indicators" hidden>
+          <div class="crumb-row"><div class="icon-button"><img src="./assets/icons/house.svg" alt="" /></div><div class="crumb distribution-crumb"><button type="button" class="distribution-crumb-link" id="distribution-overview">Overview</button><span class="crumb-separator">/</span><strong>Distribution</strong></div></div>
+          <div class="crumb-row"><div class="icon-button"><img src="./assets/icons/map-pin.svg" alt="" /></div><div class="crumb" id="distribution-geography">Saudi Arabia</div></div>
+          <article class="glass distribution-kpi-cost">
+            <div><strong>3.20M<small>SAR</small></strong><span>Total Net Operating Cost</span></div>
+            <div><strong>2.00M<small>SAR</small></strong><span>Total Capital Servicing Cost</span></div>
+            <div><strong>128.00M<small>SAR</small></strong><span>Water Distribution Services Energy Cost</span></div>
+          </article>
+          <article class="glass distribution-asset-card"><b class="kpi-icon"><img src="./assets/icons/dt_icon_circle_dollar_sign.svg" alt="" /></b><strong>1.20B<small>SAR</small></strong><span>Net Book Value of Distribution Assets</span></article>
+          <article class="glass production-supply-card distribution-supply-card">
+            <div class="production-supply-value"><strong>18.30<small>Mn m³</small></strong><span>Supply Volume</span></div>
+            <div class="production-donut"><span>OPEX</span></div>
+            <div class="production-opex"><span>Annual energy cost <b>128</b></span><span>Annual labor cost <b>136</b></span><span>Annual O&amp;M cost <b>138</b></span><span>Annual G&amp;A cost <b>328</b></span><span>Annual other costs <b>456</b></span></div>
+          </article>
+          <article class="glass distribution-continuity-card">
+            <div class="distribution-continuity-grid"><div><strong>18.3<small> hours/day</small></strong><span>Continuity of Water Supply</span></div><div><strong>2.5<small> days</small></strong><span>Average Time to Resolve<br />Customer Complaints</span></div></div>
+            <div class="distribution-reading"><strong>90<small>%</small></strong><span>Water Supply Customer Reading Efficiency</span></div>
+          </article>
+          <article class="glass production-quality-card distribution-quality-card">
+            <h2>Water Meeting Quality Standards</h2>
+            <div class="production-quality-grid">
+              <div class="production-quality-column">
+                <div class="production-quality-row"><span>pH level :</span><div><b>0.004</b><i></i></div></div>
+                <div class="production-quality-row"><span>Alkalinity :</span><div><b>1.405</b><i></i></div></div>
+                <div class="production-quality-row"><span>Turbidity :</span><div><b>6.200</b><i></i></div></div>
+                <div class="production-quality-row"><span>Temperature :</span><div><b>12.300</b><i></i></div></div>
+              </div>
+              <div class="production-quality-column">
+                <div class="production-quality-row"><span>Chlorine :</span><div><b>-0.006</b><i></i></div></div>
+                <div class="production-quality-row"><span>Conductivity :</span><div><b>402.339</b><i></i></div></div>
+                <div class="production-quality-row"><span>TDS :</span><div><b>0.442</b><i></i></div></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="distribution-right-column" aria-label="Distribution metrics" hidden>
+          <div class="date-row"><button class="period-trigger distribution-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><button class="icon-button" id="distribution-print" type="button" aria-label="Print Distribution dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button></div>
+          <div class="distribution-right-scroll" tabindex="0" aria-label="Distribution metrics list">
+            <article class="glass distribution-chart-card"><h2>Water Distribution Volumes</h2><div id="distribution-volume-chart" role="img" aria-label="Total water into, billed by, and from the distribution network"></div></article>
+            <article class="glass distribution-loss-card"><div><strong>1783</strong><span>Non-Revenue Water Losses</span></div><div class="distribution-loss-donut"><span>Bills</span></div><div class="distribution-loss-legend"><span><i></i>Commercial <b>735</b></span><span><i></i>Technical <b>1,048</b></span></div></article>
+            <article class="glass distribution-network-card"><div><strong>80</strong><span>Total Pipe Failures / Breaks</span></div><div><strong>3.2<small> KM</small></strong><span>Length of Distribution Network</span></div></article>
+            <article class="glass distribution-billing-card"><div><strong>94<small>%</small></strong><span>Meter Reading Share of Water Supply Billing</span></div><div><strong>3.65M</strong><span>Total Metered Water Bills</span></div><div><strong>3.8M</strong><span>Total Issued Water Bills</span></div></article>
+            <article class="glass distribution-connections-card"><div><strong>10.10M</strong><span>Total Metered Water Supply Connections</span></div><div><strong>50.00K</strong><span>Total New Water Connections</span></div></article>
+          </div>
+        </section>
+
+        <section class="collection-left-column" aria-label="Collection indicators" hidden>
+          <div class="collection-crumb-row"><div class="icon-button"><img src="./assets/icons/house.svg" alt="" /></div><div class="crumb collection-crumb"><button type="button" id="collection-overview" class="distribution-crumb-link">Overview</button><span class="crumb-separator">/</span><strong>Collection</strong></div></div>
+          <div class="collection-crumb-row"><div class="icon-button"><img src="./assets/icons/map-pin.svg" alt="" /></div><div class="crumb" id="collection-geography">Saudi Arabia</div></div>
+          <article class="glass collection-left-cost">
+            <div><strong>480<small>M SAR</small></strong><span>Total Cost of Wastewater Collection</span></div>
+            <div><strong>405<small>M SAR</small></strong><span>Total Operating Cost of Wastewater Collection</span></div>
+            <div><strong>308<small>M SAR</small></strong><span>Total Capital Servicing Cost with Wastewater Collection</span></div>
+            <div class="collection-left-asset"><b class="kpi-icon"><img src="./assets/icons/dt_icon_circle_dollar_sign.svg" alt="" /></b><strong>71<small>B SAR</small></strong><span>Net Book Value of Wastewater Collection Assets</span></div>
+          </article>
+          <article class="glass collection-energy-card"><h2>Wastewater Collection Energy Cost &amp; Consumption</h2><div id="collection-energy-chart" role="img" aria-label="Monthly wastewater collection energy cost and consumption"></div></article>
+          <article class="glass collection-quality-card">
+            <div><h2>Water Meeting Quality Standards</h2><span class="collection-quality-trend"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />1.5% <small>up from last year</small></span></div>
+            <div class="collection-quality-score"><strong>95%</strong></div>
+            <div class="collection-quality-summary"><span>Total Parameters<br />Tested</span><strong>80 items</strong></div>
+          </article>
+          <article class="glass collection-supply-card"><div class="collection-supply-value"><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div><div class="collection-donut collection-capex-donut"><span>CAPEX</span></div><div class="collection-donut collection-opex-donut"><span>OPEX</span></div></article>
+        </section>
+
+        <section class="collection-right-column" aria-label="Collection metrics" hidden>
+          <div class="date-row"><button class="period-trigger collection-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><button class="icon-button" id="collection-print" type="button" aria-label="Print Collection dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button></div>
+          <article class="glass collection-alert-card"><div><strong>Major Alerts</strong><img src="./assets/icons/dt_icon_alert_priority.svg" alt="" /></div><p><b>Urgent:</b> Severe Thunderstorm Warning - Possible Water Contamination</p><time>12:45 18-Jan-2025</time><span>Severe thunderstorm in <a href="#" data-region="Northern Borders">Northern Borders</a>, possible water contamination.</span></article>
+          <div class="production-right-scroll collection-right-scroll" tabindex="0" aria-label="Collection metrics list">
+            <article class="glass collection-connection-card"><div class="collection-summary-grid"><div><strong>18<small> Days</small></strong><span>Time to Fulfil Wastewater Connections</span></div><div><strong>123,000</strong><span>Total Available Wastewater Connections</span></div><div><strong>116,500</strong><span>Number of Wastewater Collection Connections</span></div><div><strong>1,700</strong><span>Total Reconnected Wastewater Connections</span></div></div><div class="collection-bill-ratio"><span>Bill Collection Ratio of Water/Wastewater Services</span><div class="collection-ratio-donut"><strong>80<small>%</small></strong></div><small>Bill Collection Ratio</small></div><div class="collection-billed-amounts"><div><strong>11.2M<small> SAR</small></strong><span>Total Amount Billed for Water Collected</span></div><div><strong>10.3M<small> SAR</small></strong><span>Total Amount from Water Collected</span></div></div></article>
+            <article class="glass collection-network-card"><div class="collection-safety"><div><strong>5</strong><span>Total Work Injury Cases<br /><small>(YTD)</small></span></div><div><strong>1</strong><span>Total Work Fatality Cases<br /><small>(YTD)</small></span></div></div><div class="collection-trend-list"><div><span>Total Collected Volume by Wastewater Collection Network <small>(m³)</small></span><div class="collection-trend-chart" id="collection-volume-chart" role="img" aria-label="Collected volume by wastewater network trend"></div></div><div><span>Total Treated Volume of Wastewater <small>(m³)</small></span><div class="collection-trend-chart" id="collection-treated-chart" role="img" aria-label="Treated wastewater volume trend"></div></div></div><div class="collection-network-metrics"><div><strong>6.6</strong><span>Average Population with Wastewater Service</span></div><div><strong>1200<small> km</small></strong><span>Length of Wastewater Collection Network</span></div><div><strong>305</strong><span>Total Sewer Blockages</span></div></div></article>
+          </div>
+        </section>
+
+        <section class="treatment-left-column" aria-label="Treatment indicators" hidden>
+          <div class="crumb-row"><div class="icon-button"><img src="./assets/icons/house.svg" alt="" /></div><div class="crumb treatment-crumb"><button type="button" id="treatment-overview">Overview</button><span class="crumb-separator">/</span><strong>Treatment</strong></div></div>
+          <div class="crumb-row"><div class="icon-button"><img src="./assets/icons/map-pin.svg" alt="" /></div><div class="crumb" id="treatment-geography">Saudi Arabia</div></div>
+          <article class="glass treatment-kpi-card">
+            <div class="treatment-cost-grid">
+              <div><strong>408M<small> SAR</small></strong><span>Total Capital Servicing Cost with Wastewater Treatment Services</span></div>
+              <div><strong>372M<small> SAR</small></strong><span>Total Net Operating Cost with Wastewater Treatment Services</span></div>
+              <div><strong>108M<small> SAR</small></strong><span>Total Cost of Wastewater Treatment Procured</span></div>
+            </div>
+            <div class="treatment-asset"><b><img src="./assets/treatment/asset-value.svg" alt="" /></b><div><strong>62B<small> SAR</small></strong><span>Net Book Value of Water Treatment Assets</span></div></div>
+            <h2>Wastewater Treatment Services Energy Cost &amp; Consumption</h2>
+            <div id="treatment-energy-chart" role="img" aria-label="Monthly wastewater treatment energy cost in SAR and consumption in kWh"></div>
+          </article>
+          <article class="glass treatment-quality-card">
+            <div><h2>Water Meeting Quality Standards</h2><div class="treatment-quality-trend"><img src="./assets/treatment/trending-up.svg" alt="" /><b>1.5%</b><span>up from last year</span></div></div>
+            <div class="treatment-quality-ring" role="img" aria-label="95 percent of water meets quality standards"><strong>95<small>%</small></strong></div>
+            <div class="treatment-quality-summary"><span>Total Parameters<br />Tested</span><strong>80 <small>items</small></strong></div>
+          </article>
+          <article class="glass treatment-supply-card">
+            <div><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div>
+            <div class="treatment-cost-ring treatment-cost-ring--capex" role="img" aria-label="CAPEX cost composition"><span>CAPEX</span></div>
+            <div class="treatment-cost-ring treatment-cost-ring--opex" role="img" aria-label="OPEX cost composition"><span>OPEX</span></div>
+          </article>
+        </section>
+
+        <section class="treatment-right-column" aria-label="Treatment metrics" hidden>
+          <div class="date-row"><button class="period-trigger treatment-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><button class="icon-button" id="treatment-print" type="button" aria-label="Print Treatment dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button></div>
+          <article class="glass treatment-alert-card"><div><h2>Major Alerts</h2><img src="./assets/treatment/major-alert.svg" alt="" /></div><p><b>Urgent:</b> Severe Thunderstorm Warning - Possible Water Contamination</p><time datetime="2025-01-18T12:45">12:45 18-Jan-2025</time><span>Severe thunderstorm in <a href="#map" data-region="Northern Borders">Northern Borders</a>, possible water contamination.</span></article>
+          <div class="production-right-scroll treatment-right-scroll" tabindex="0" aria-label="Treatment metrics list">
+            <article class="glass treatment-metrics-card">
+              <div class="treatment-safety"><div><strong>5</strong><span>Total Work Injury Cases<small>(YTD)</small></span></div><div><strong>1</strong><span>Total Work Fatality Cases<small>(YTD)</small></span></div></div>
+              <div class="treatment-trend-row"><h2>Total Treated Volume of Wastewater up to Secondary<small> (m³)</small></h2><div class="treatment-trend-chart" id="treatment-secondary-chart" role="img" aria-label="Wastewater volume treated up to secondary level"></div></div>
+              <div class="treatment-trend-row"><h2>Total Treated Volume of Wastewater to at least Tertiary<small> (m³)</small></h2><div class="treatment-trend-chart" id="treatment-tertiary-chart" role="img" aria-label="Wastewater volume treated to at least tertiary level"></div></div>
+              <div class="treatment-availability"><strong>95.8<small>%</small></strong><h2>Wastewater Treatment Assets Availability</h2><div class="treatment-availability-grid">
+                <div><div class="treatment-hours-ring treatment-hours-ring--period" role="img" aria-label="11,450 available hours and 500 outage hours"><span>Period<br />Hours</span></div><dl><div><dt>Availability Hours</dt><dd>11,450</dd></div><div><dt>Outage Hours</dt><dd>500</dd></div></dl></div>
+                <div><div class="treatment-hours-ring treatment-hours-ring--outage" role="img" aria-label="300 planned outage hours and 200 maintenance hours"><span>Outage<br />Hours</span></div><dl><div><dt>Planned</dt><dd>300</dd></div><div><dt>Maintenance</dt><dd>200</dd></div></dl></div>
+              </div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="reuse-left-column" aria-label="Reuse indicators" hidden>
+          <div class="crumb-row"><div class="icon-button"><img src="./assets/icons/house.svg" alt="" /></div><div class="crumb treatment-crumb"><button type="button" id="reuse-overview">Overview</button><span class="crumb-separator">/</span><strong>Reuse</strong></div></div>
+          <div class="crumb-row"><div class="icon-button"><img src="./assets/icons/map-pin.svg" alt="" /></div><div class="crumb" id="reuse-geography">Saudi Arabia</div></div>
+          <article class="glass reuse-kpi-card">
+            <div class="reuse-cost-row"><div><strong>10B<small> SAR</small></strong><span>Total Amount From Reuse Collected</span></div><div><strong>500M<small> SAR</small></strong><span>Total Capital Servicing Cost with Treated Wastewater Reuse Services</span></div></div>
+            <div class="reuse-cost-row"><div><strong>3B<small> SAR</small></strong><span>Total Energy Cost with Treated Wastewater Reuse Service</span></div><div><strong>3B<small> SAR</small></strong><span>Total Net Operating Cost with Treated Wastewater Reuse Services</span></div></div>
+            <div class="reuse-asset"><b><img src="./assets/treatment/asset-value.svg" alt="" /></b><div><strong>1.2B<small> SAR</small></strong><span>Net Book Value of Treated Wastewater Reuse Assets</span></div></div>
+            <h2>Treated Wastewater Reuse Energy Cost &amp; Consumption</h2>
+            <div id="reuse-energy-chart" role="img" aria-label="Monthly treated wastewater reuse energy cost in SAR and consumption in kWh"></div>
+          </article>
+          <article class="glass treatment-quality-card">
+            <div><h2>Water Meeting Quality Standards</h2><div class="treatment-quality-trend"><img src="./assets/treatment/trending-up.svg" alt="" /><b>1.5%</b><span>up from last year</span></div></div>
+            <div class="treatment-quality-ring" role="img" aria-label="95 percent of reused water meets quality standards"><strong>95<small>%</small></strong></div>
+            <div class="treatment-quality-summary"><span>Total Parameters<br />Tested</span><strong>80 <small>items</small></strong></div>
+          </article>
+          <article class="glass treatment-supply-card"><div><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div><div class="treatment-cost-ring treatment-cost-ring--capex" role="img" aria-label="CAPEX cost composition"><span>CAPEX</span></div><div class="treatment-cost-ring treatment-cost-ring--opex" role="img" aria-label="OPEX cost composition"><span>OPEX</span></div></article>
+        </section>
+
+        <section class="reuse-right-column" aria-label="Reuse metrics" hidden>
+          <div class="date-row"><button class="period-trigger reuse-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><button class="icon-button" id="reuse-print" type="button" aria-label="Print Reuse dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button></div>
+          <article class="glass treatment-alert-card reuse-alert-card"><div><h2>Major Alerts</h2><img src="./assets/treatment/major-alert.svg" alt="" /></div><p><b>Urgent:</b> Severe Thunderstorm Warning - Possible Water Contamination</p><time datetime="2025-01-18T12:45">12:45 18-Jan-2025</time><span>Severe thunderstorm in <a href="#map" data-region="Northern Borders">Northern Borders</a>, possible water contamination.</span></article>
+          <div class="production-right-scroll reuse-right-scroll" tabindex="0" aria-label="Reuse metrics list">
+            <article class="glass reuse-metrics-card">
+              <div class="reuse-safety"><div><strong>5</strong><span>Treated Work Injury Cases<small>(YTD)</small></span></div><div><strong>1</strong><span>Total Work Fatality Cases<small>(YTD)</small></span></div></div>
+              <div class="reuse-bills"><div><h2>Total Reuse Bills</h2><div class="reuse-bill-labels"><span><i class="reuse-issued"></i>Issued</span><span><i class="reuse-metered"></i>Metered</span></div></div><div class="reuse-bill-chart" role="img" aria-label="Reuse bills: 232 issued and 2,456 metered"><div class="reuse-bill-ring"><span>Bills</span></div><div class="reuse-bill-values"><strong><i class="reuse-issued"></i>232</strong><strong><i class="reuse-metered"></i>2,456</strong></div></div></div>
+              <div class="reuse-connection-grid">
+                <div><strong>2,532</strong><span>Number of Treated Wastewater Reuse Connections</span></div><div><strong>2,532</strong><span>Total Metered Treated Wastewater Reuse Connections</span></div>
+                <div><strong>2,532</strong><span>Total New Reuse Connections</span></div><div><strong>2,532</strong><span>Total Reconnected Reuse Connections</span></div>
+              </div>
+              <div class="reuse-trend-row"><h2>Total Input Volume Into Treated Wastewater Reuse Network<small> (m³)</small></h2><div class="reuse-trend-chart" id="reuse-input-chart" role="img" aria-label="Input volume into treated wastewater reuse network"></div></div>
+              <div class="reuse-trend-row"><h2>Total Reused Volume of Treated Wastewater<small> (m³)</small></h2><div class="reuse-trend-chart" id="reuse-volume-chart" role="img" aria-label="Reused volume of treated wastewater"></div></div>
+              <div class="reuse-network"><div><strong>25</strong><span>Total Pipe Failures/Breaks in Treated Wastewater Reuse Network</span></div><div><strong>2,532.19<small> km</small></strong><span>Length of Treated Wastewater Reuse Network</span></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="transmission-left-column" aria-label="Transmission system summary" hidden>
+          <div class="crumb-row transmission-crumb-row">
+            <div class="icon-button"><img src="./assets/icons/house.svg" alt="" /></div>
+            <div class="crumb transmission-crumb">
+              <button type="button" class="transmission-crumb-link" aria-label="Return to Overview" data-transmission-back>Overview</button>
+              <span class="crumb-separator">/</span>
+              <strong>Transmission</strong>
+            </div>
+          </div>
+          <div class="crumb-row transmission-crumb-row transmission-geography-row">
+            <div class="icon-button"><img src="./assets/icons/map-pin.svg" alt="" /></div>
+            <div class="crumb transmission-crumb">
+              <span id="transmission-map-region">Saudi Arabia</span>
+            </div>
+          </div>
+          <article class="glass transmission-system-card">
+            <div class="transmission-system-image"><img src="./assets/facility/transmission-system.png" alt="" /></div>
+            <div class="transmission-system-basic">
+              <div class="transmission-system-name"><strong>System Name</strong><span>System Code</span></div>
+              <div class="transmission-system-capacities">
+                <span>System Design Capacity :</span><strong>136.29M<small>m<sup>3</sup></small></strong>
+                <span>System Actual Capacity :</span><strong>102.12M<small>m<sup>3</sup></small></strong>
+              </div>
+            </div>
+          </article>
+          <article class="glass transmission-asset-card">
+            <strong>800<small>MnSAR</small></strong>
+            <span>Net Book Value of Water Transmission Assets</span>
+          </article>
+        </section>
+
+        <section class="transmission-right-column" aria-label="Transmission system details" hidden>
+          <div class="date-row">
+            <button class="period-trigger transmission-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">11/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button>
+            <button class="icon-button transmission-print" type="button" aria-label="Print Transmission dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button>
+          </div>
+          <section class="glass transmission-panel" aria-label="Transmission details">
+            <div class="transmission-tabs" role="tablist" aria-label="Transmission detail view">
+              <button type="button" id="transmission-tab-basic" role="tab" aria-selected="true" aria-controls="transmission-basic-panel">Basic Info</button>
+              <button type="button" id="transmission-tab-operations" role="tab" aria-selected="false" aria-controls="transmission-operations-panel" tabindex="-1">Operational Details</button>
+            </div>
+            <div class="transmission-panel-scroll" tabindex="0" aria-label="Transmission details content">
+              <div class="transmission-tab-panel" id="transmission-basic-panel" role="tabpanel" aria-labelledby="transmission-tab-basic">
+                <div class="transmission-accordion">
+                  <section class="transmission-accordion-item is-open">
+                    <h2><button type="button" aria-expanded="true"><span>Pipeline Information</span><img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button></h2>
+                    <div class="transmission-accordion-content">
+                      <div class="transmission-table-scroll" tabindex="0" aria-label="Pipeline information table">
+                      <table class="transmission-table transmission-pipeline-table">
+                        <thead><tr><th scope="col">Pipeline ID</th><th scope="col">Pipeline Description</th><th scope="col">Region</th><th scope="col">Governorate</th><th scope="col">City</th></tr></thead>
+                        <tbody>
+                          <tr><td>P-00123</td><td>Main transmission pipeline that delivers treated water from the water treatment plant to the distribution network in the central region.</td><td>Riyadh</td><td>Riyadh</td><td>Riyadh</td></tr>
+                          <tr><td>P-00124</td><td>Secondary pipeline that branches off from the main transmission line to supply industrial areas with water.</td><td>Ash Sharqiyah</td><td>Dammam</td><td>Dammam</td></tr>
+                          <tr><td>P-00125</td><td>Backup pipeline serving as a redundancy system in case of failure in the main transmission line, ensuring continuous water flow.</td><td>Makkah</td><td>Jeddah</td><td>Jeddah</td></tr>
+                        </tbody>
+                      </table>
+                      </div>
+                    </div>
+                  </section>
+                  <section class="transmission-accordion-item">
+                    <h2><button type="button" aria-expanded="false"><span>Storage Information</span><img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button></h2>
+                    <div class="transmission-accordion-content" hidden>
+                      <table class="transmission-table">
+                        <thead><tr><th>Storage Name</th><th>Region</th><th>Capacity</th></tr></thead>
+                        <tbody><tr><td>Central Reservoir</td><td>Riyadh</td><td>18.30Mm<sup>3</sup></td></tr><tr><td>Eastern Reservoir</td><td>Ash Sharqiyah</td><td>12.50Mm<sup>3</sup></td></tr></tbody>
+                      </table>
+                    </div>
+                  </section>
+                  <section class="transmission-accordion-item">
+                    <h2><button type="button" aria-expanded="false"><span>Gates Information</span><img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button></h2>
+                    <div class="transmission-accordion-content" hidden>
+                      <table class="transmission-table">
+                        <thead><tr><th>Gate ID</th><th>Region</th><th>Transmission System</th><th>City</th></tr></thead>
+                        <tbody><tr><td>JTD-113</td><td>Ash Sharqiyah</td><td>Transmission System 1</td><td>Dammam</td></tr><tr><td>JTD-114</td><td>Riyadh</td><td>Transmission System 1</td><td>Riyadh</td></tr><tr><td>JTD-115</td><td>Makkah</td><td>Transmission System 2</td><td>Jeddah</td></tr></tbody>
+                      </table>
+                    </div>
+                  </section>
+                </div>
+              </div>
+              <div class="transmission-tab-panel" id="transmission-operations-panel" role="tabpanel" aria-labelledby="transmission-tab-operations" hidden>
+                <article class="transmission-operation-card transmission-volume-card">
+                  <div class="transmission-operation-heading"><h2>Water Volumes of Transmission</h2><button type="button" aria-label="Download water volumes data" title="Download data"><img src="./assets/icons/transmission-download.svg" alt="" /></button></div>
+                  <div class="transmission-volume-chart" id="transmission-volume-chart" role="img" aria-label="Water volumes: received, pumped, output and technical losses"></div>
+                </article>
+                <article class="transmission-operation-card transmission-quality-card">
+                  <h2>Water Meeting Quality Standards <i>Dispatch</i></h2>
+                  <div class="transmission-quality-table">
+                    <div><span>pH</span><strong>-0.007</strong><i class="is-alert"></i></div>
+                    <div><span>Alkalinity</span><strong>0.002</strong><i class="is-alert"></i></div>
+                    <div><span>Turbidity</span><strong>1.201</strong><i></i></div>
+                    <div><span>Temperature</span><strong>20.413</strong><i></i></div>
+                    <div><span>Chlorine</span><strong>-0.016</strong><i class="is-alert"></i></div>
+                    <div><span>Conductivity</span><strong>402.339</strong><i class="is-alert"></i></div>
+                    <div><span>TDS</span><strong>0.159</strong><i></i></div>
+                  </div>
+                </article>
+                <article class="transmission-operation-card transmission-availability-card">
+                  <h2>Water Transmission Assets Availability</h2>
+                  <div class="transmission-availability-content">
+                    <strong>96.5<small>%</small></strong>
+                    <div class="mini-donut mini-donut--green"><span>Period<br />Hours</span></div>
+                    <div class="availability-values"><span><i></i><b>11,450</b><small>Availability Hours</small></span><span><i></i><b>500</b><small>Outage Hours</small></span></div>
+                    <div class="mini-donut mini-donut--orange"><span>Outage<br />Hours</span></div>
+                    <div class="availability-values"><span><i></i><b>300</b><small>Planned</small></span><span><i></i><b>200</b><small>Maintenance</small></span></div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="transmission-popup glass" id="transmission-popup" role="dialog" aria-labelledby="transmission-popup-title" hidden>
+          <div class="transmission-popup-heading"><span class="transmission-popup-gate"><img src="./assets/map/transmission/city-gate.svg" alt="" /></span><h2 id="transmission-popup-title">City Gate Name</h2><button type="button" aria-label="Close city gate details"><img src="./assets/icons/x.svg" alt="" /></button></div>
+          <p class="transmission-popup-location"><span id="transmission-popup-region">Region</span><span>｜</span><span id="transmission-popup-id">JTD-113</span><span>｜</span><span>Transmission System 1</span></p>
+          <div class="transmission-popup-metrics">
+            <div><span>Flow Meter <i>Dispatch</i></span><strong>40.58 <small>m<sup>3</sup>/Hr</small></strong></div>
+            <div><span>Actual Volume <i>EMDAD</i></span><strong>2.34Mm<small><sup>3</sup></small></strong></div>
+            <div><span>Planned Volume <i>EMDAD</i></span><strong>2.48Mm<small><sup>3</sup></small></strong></div>
+            <div><span>Design Capacity <i>EMDAD</i></span><strong>2.48Mm<small><sup>3</sup></small></strong></div>
+            <div><span>Utilization <i>EMDAD</i></span><strong>94.3%</strong></div>
+          </div>
+          <div id="transmission-popup-chart" class="transmission-popup-chart" role="img" aria-label="City gate water volume history"></div>
+          <div class="transmission-popup-legend"><span><i></i>Design Capacity</span><span><i></i>Planned Volume</span><span><i></i>Actual Volume</span></div>
+          <a href="#transmission-operations-panel" class="transmission-popup-link"><img src="./View.png" alt="" /><span>View Operational Details</span></a>
+        </section>
+
+        <section class="plant-popup" id="plant-popup" role="dialog" aria-labelledby="plant-popup-name" hidden>
+          <div class="plant-popup-card glass">
+            <div class="plant-popup-photo"><img src="./assets/markers/production/facility-photo.png" alt="" /></div>
+            <button class="plant-close" type="button" aria-label="Close plant summary"><img src="./assets/icons/x.svg" alt="" /></button>
+            <div class="plant-popup-heading"><h2 id="plant-popup-name"></h2><span class="plant-status"></span></div>
+            <p class="plant-popup-location"></p>
+            <div class="plant-popup-actions">
+              <button type="button" data-plant-action="detail"><img src="./assets/markers/production/view.svg?v=transparent-20261129" alt="" />View More Detail</button>
+              <button type="button" data-plant-action="list"><img src="./assets/markers/production/view.svg?v=transparent-20261129" alt="" />View Plants List</button>
+            </div>
+          </div>
+          <img class="plant-popup-pointer" src="./assets/markers/production/popup-pointer.svg" alt="" />
+        </section>
+
+        <section class="plant-inspector glass" id="plant-inspector" role="dialog" aria-labelledby="plant-inspector-title" hidden>
+          <h2 id="plant-inspector-title"></h2>
+          <span class="plant-list-demo" hidden>Demo data</span>
+          <button class="plant-close plant-list-download" type="button" aria-label="Download plant list" title="Download plant list" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg>
+          </button>
+          <button class="plant-close" type="button" aria-label="Close plant panel"><img src="./assets/icons/x.svg" alt="" /></button>
+          <div class="plant-inspector-body"></div>
+        </section>
+
+        <section class="period-picker" id="period-picker" role="dialog" aria-modal="false" aria-label="Select reporting period" hidden>
+          <div class="period-presets" aria-label="Quick periods">
+            <button type="button" data-period="wtd">WTD</button>
+            <button type="button" data-period="mtd">MTD</button>
+            <button type="button" data-period="qtd">QTD</button>
+            <button type="button" data-period="ytd">YTD</button>
+            <button type="button" data-period="last-week">Last Week</button>
+            <button type="button" data-period="last-month">Last Month</button>
+            <button type="button" data-period="last-quarter">Last Quarter</button>
+            <button type="button" data-period="last-year">Last Year</button>
+            <button type="button" data-period="last-7-days">Last 7 Days</button>
+            <button type="button" data-period="last-30-days">Last 30 Days</button>
+          </div>
+          <div class="period-main">
+            <div class="period-inputs">
+              <label><span class="visually-hidden">Start date</span><input id="period-start" type="date" /></label>
+              <span class="period-dash">-</span>
+              <label><span class="visually-hidden">End date</span><input id="period-end" type="date" /></label>
+            </div>
+            <div class="period-calendars">
+              <div class="period-month" id="period-month-left"></div>
+              <div class="period-month" id="period-month-right"></div>
+            </div>
+            <p class="period-error" id="period-error" aria-live="polite"></p>
+            <button class="period-apply" id="period-apply" type="button">Apply</button>
+          </div>
+        </section>
+
+        <div class="value-chain-shell glass" aria-label="Value chain navigation">
+          <div class="chain-grid">
+            <article class="chain-card chain-card--double chain-card--production" data-stage="production" role="button" tabindex="0" aria-pressed="false" aria-label="Open Production view">
+              <img class="chain-facility" src="./assets/facility/individual/new01.png" alt="" />
+              <h2>PRODUCTION</h2>
+              <div class="chain-subheads"><span>Desalination</span><span>Purification</span></div>
+              <div class="chain-metrics">
+                <div class="chain-metric"><span>Procured</span><strong>280.00M<small>m³</small></strong><i class="chain-line chain-line--blue"></i></div>
+                <div class="chain-metric"><span></span><strong>200.00M<small>m³</small></strong><i class="chain-line chain-line--blue"></i></div>
+                <div class="chain-metric"><span>Actual</span><strong>270.00M<small>m³</small></strong><i class="chain-line chain-line--yellow"></i></div>
+                <div class="chain-metric"><span></span><strong>200.00M<small>m³</small></strong><i class="chain-line chain-line--yellow"></i></div>
+              </div>
+            </article>
+            <img class="chain-stage" src="./assets/shell/dt_stage_01.svg" alt="" />
+            <article class="chain-card chain-card--transmission" data-stage="transmission" role="button" tabindex="0" aria-pressed="false" aria-label="Open Transmission view">
+              <img class="chain-facility" src="./assets/facility/individual/new02.png" alt="" />
+              <h2>TRANSMISSION</h2>
+              <div class="chain-metrics chain-metrics--single">
+                <div class="chain-metric"><span>In</span><strong>470.00M<small>m³</small></strong><i class="chain-line chain-line--blue"></i></div>
+                <div class="chain-metric"><span>Out</span><strong>455.00M<small>m³</small></strong><i class="chain-line chain-line--yellow"></i></div>
+              </div>
+            </article>
+            <img class="chain-stage" src="./assets/shell/dt_stage_02.svg" alt="" />
+            <article class="chain-card chain-card--storage" data-stage="storage" role="button" tabindex="0" aria-pressed="false" aria-label="Open Storage view">
+              <img class="chain-facility" src="./assets/facility/individual/new03.png" alt="" />
+              <h2>STORAGE</h2>
+              <div class="chain-metrics chain-metrics--single">
+                <div class="chain-metric"><span>Average Daily Capacity</span><strong>7.20<small>km³</small></strong><i class="chain-line chain-line--blue"></i></div>
+                <div class="chain-metric"><span>Designed capacity</span><strong>9.60<small>km³</small></strong><i class="chain-line chain-line--gray"></i></div>
+              </div>
+            </article>
+            <img class="chain-stage" src="./assets/shell/dt_stage_03.svg" alt="" />
+            <article class="chain-card chain-card--distribution" data-stage="distribution" role="button" tabindex="0" aria-pressed="false" aria-label="Open Distribution view">
+              <img class="chain-facility" src="./assets/facility/individual/new04.png" alt="" />
+              <h2>DISTRIBUTION</h2>
+              <div class="chain-metrics chain-metrics--single">
+                <div class="chain-metric"><span>In</span><strong>445.00M<small>m³</small></strong><i class="chain-line chain-line--blue"></i></div>
+                <div class="chain-metric"><span>Billed Volumes</span><strong>164.00</strong><i class="chain-line chain-line--orange"></i></div>
+              </div>
+            </article>
+            <img class="chain-stage" src="./assets/shell/dt_stage_04.svg" alt="" />
+            <article class="chain-card chain-card--collection" data-stage="collection" role="button" tabindex="0" aria-pressed="false" aria-label="Open Collection view">
+              <img class="chain-facility" src="./assets/facility/individual/new05.png" alt="" />
+              <h2>COLLECTION</h2>
+              <div class="chain-metrics chain-metrics--single chain-metrics--centered">
+                <div class="chain-metric"><span>Collected</span><strong>235.00M<small>m³</small></strong><i class="chain-line chain-line--blue"></i></div>
+              </div>
+            </article>
+            <img class="chain-stage" src="./assets/shell/dt_stage_05.svg" alt="" />
+            <article class="chain-card chain-card--treatment" data-stage="treatment" role="button" tabindex="0" aria-pressed="false" aria-label="Open Treatment view">
+              <img class="chain-facility" src="./assets/facility/individual/new06.png" alt="" />
+              <h2>TREATMENT</h2>
+              <div class="chain-metrics chain-metrics--single chain-metrics--centered">
+                <div class="chain-metric"><span>Treated</span><strong>220.00M<small>m³</small></strong><i class="chain-line chain-line--blue"></i></div>
+              </div>
+            </article>
+            <img class="chain-stage" src="./assets/shell/dt_stage_06.svg" alt="" />
+            <article class="chain-card chain-card--last chain-card--reuse" data-stage="reuse" role="button" tabindex="0" aria-pressed="false" aria-label="Open Reuse view">
+              <img class="chain-facility" src="./assets/facility/individual/new07.png" alt="" />
+              <h2>REUSE</h2>
+              <div class="chain-metrics chain-metrics--single">
+                <div class="chain-metric"><span>In</span><strong>220.00M<small>m³</small></strong><i class="chain-line chain-line--blue"></i></div>
+                <div class="chain-metric"><span>Reused</span><strong>200.00M<small>m³</small></strong><i class="chain-line chain-line--green"></i></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="./assets/vendor/echarts.min.js?v=5.5.1"></script>
+    <script src="./chart-entrance.js?v=1"></script>
+    <script src="./production-plants.js?v=production-plant-nudge-20261120d"></script>
+    <script src="./transmission.js?v=chart-entrance-1"></script>
+    <script src="./storage.js?v=chart-entrance-1"></script>
+    <script src="./distribution.js?v=chart-entrance-1"></script>
+    <script src="./collection.js?v=chart-entrance-1"></script>
+    <script src="./treatment.js?v=chart-entrance-1"></script>
+    <script src="./reuse.js?v=chart-entrance-1"></script>
+    <script src="./app.js?v=production-overview-20261122"></script>
+  </body>
+</html>

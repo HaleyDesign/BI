@@ -1,0 +1,18 @@
+<svg width="36" height="43" viewBox="0 0 36 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="dt_stage_production_export">
+<path id="Polygon 7" opacity="0.4" d="M22.3595 16.692C25.5738 19.0915 25.5738 23.9085 22.3595 26.308L14.2129 32.3897C9.7484 35.7225 3.62919 31.3887 5.29125 26.0711C6.22155 23.0947 6.22155 19.9053 5.29126 16.9289C3.62919 11.6113 9.74841 7.27746 14.2129 10.6103L22.3595 16.692Z" fill="url(#paint0_linear_40000032_63395)"/>
+<path id="Polygon 11" opacity="0.6" d="M29.5595 16.692C32.7738 19.0915 32.7738 23.9085 29.5595 26.308L21.4129 32.3897C16.9484 35.7225 10.8292 31.3887 12.4913 26.0711C13.4216 23.0947 13.4216 19.9053 12.4913 16.9289C10.8292 11.6113 16.9484 7.27746 21.4129 10.6103L29.5595 16.692Z" fill="url(#paint1_linear_40000032_63395)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_40000032_63395" x1="3.35999" y1="21.5" x2="27.312" y2="21.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1971E5" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#1971E5" stop-opacity="0.15"/>
+<stop offset="1" stop-color="#1971E5" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint1_linear_40000032_63395" x1="10.56" y1="21.5" x2="34.512" y2="21.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1971E5" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#1971E5" stop-opacity="0.15"/>
+<stop offset="1" stop-color="#1971E5" stop-opacity="0.5"/>
+</linearGradient>
+</defs>
+</svg>
