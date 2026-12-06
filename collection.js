@@ -69,7 +69,7 @@ const collectionDashboard = (() => {
     if(!items.length)return '';
     return cardRows(axisDate(items[0].axisValue),items.map(item=>{
       const isCost=item.seriesName.includes('Cost');
-      return {label:isCost?'Energy Cost':'Energy Consumption',color:item.color,
+      return {label:isCost?'Energy Cost':'Energy Consumption',color:isCost?'#5fc8ff':'#ff5f00',
         value:`${Number(item.value).toLocaleString('en-US')} ${isCost?'SAR':'kWh'}`};
     }));
   };
@@ -93,18 +93,19 @@ const collectionDashboard = (() => {
     energyChart ??= echarts.init(energyChartElement,null,{renderer:'canvas'});
     chartEntrance.render(energyChart, {
       animation:false,
-      grid:{left:34,right:34,top:10,bottom:30},
-      legend:{bottom:0,itemWidth:10,itemHeight:4,itemGap:12,textStyle:{fontFamily:'Manrope',fontSize:9,color:'#6d6d6d'},data:['Wastewater Collection Energy Cost','Wastewater Collection Energy Consumption']},
+      textStyle:{fontFamily:'Manrope'},
+      grid:{left:44,right:44,top:8,bottom:56},
+      legend:{bottom:0,left:'center',orient:'vertical',itemGap:4,itemWidth:10,itemHeight:5,textStyle:{fontFamily:'Manrope',fontSize:10,color:'#6d6d6d'},data:['Wastewater Collection Energy Cost','Wastewater Collection Energy Consumption']},
       tooltip:floatingTooltip(energyChartElement,energyFormatter),
       xAxis:{type:'category',data:points.map(point=>point.date),axisTick:{show:false},axisLabel:{fontSize:9,color:'#6d6d6d',formatter:(date,index)=>index===0?date.slice(2,7):months[Number(date.slice(5,7))-1]},axisLine:{lineStyle:{color:'#999'}}},
       yAxis:[
-        {type:'value',min:0,max:1800,interval:600,axisLabel:{fontSize:9,color:'#6d6d6d'},splitLine:{lineStyle:{color:'rgba(109,109,109,.12)'}}},
-        {type:'value',min:0,max:6000,interval:2000,axisLabel:{fontSize:9,color:'#6d6d6d',formatter:value=>value===0?'0(kWh)':value},splitLine:{show:false}}
+        {type:'value',min:0,max:1800,interval:900,axisLabel:{fontSize:10,color:'#6d6d6d',formatter:value=>value===0?'(SAR)0':value},splitLine:{lineStyle:{color:'rgba(109,109,109,.12)'}}},
+        {type:'value',min:0,max:6000,interval:3000,axisLabel:{fontSize:10,color:'#6d6d6d',formatter:value=>value===0?'0(kWh)':value},splitLine:{show:false}}
       ],
       graphic:points.length?[]:[{type:'text',left:'center',top:'middle',style:{text:'No sample data for this period',fill:'#6d6d6d'}}],
       series:[
-        {name:'Wastewater Collection Energy Cost',type:'bar',barWidth:14,yAxisIndex:0,data:points.map(point=>point.cost),itemStyle:{color:'#5fc8ff'}},
-        {name:'Wastewater Collection Energy Consumption',type:'line',yAxisIndex:1,data:points.map(point=>point.use),symbol:'circle',symbolSize:6,lineStyle:{color:'#ff5f00',width:1.5},itemStyle:{color:'#ff5f00',borderColor:'#fff',borderWidth:1}}
+        {name:'Wastewater Collection Energy Cost',type:'bar',barMaxWidth:16,yAxisIndex:0,data:points.map(point=>point.cost),itemStyle:{color:'#5fc8ff'}},
+        {name:'Wastewater Collection Energy Consumption',type:'line',yAxisIndex:1,data:points.map(point=>point.use),symbol:'circle',symbolSize:5,lineStyle:{color:'#ff5f00',width:1.5},itemStyle:{color:'#fff',borderColor:'#ff5f00',borderWidth:1.5}}
       ]
     },true);
   }
@@ -117,7 +118,7 @@ const collectionDashboard = (() => {
       yAxis:{type:'value',show:false,scale:true},
       tooltip:floatingTooltip(target==='collected'?collectedChartElement:treatedChartElement,volumeFormatter),
       graphic:visibleTrend(values).length?[]:[{type:'text',left:'center',top:'middle',style:{text:'No sample data',fill:'#6d6d6d',font:'10px Manrope'}}],
-      series:[{name,type:'line',data:visibleTrend(values).map(row=>row[1]),smooth:.32,symbol:'none',lineStyle:{color,width:1.5},areaStyle:{color},emphasis:{focus:'series',showSymbol:true,symbol:'circle',symbolSize:5}}]
+      series:[{name,type:'line',data:visibleTrend(values).map(row=>row[1]),smooth:.42,symbol:'circle',symbolSize:6,showSymbol:false,lineStyle:{color,width:1.8},itemStyle:{color:'#fff',borderColor:color,borderWidth:1.5},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:color+'55'},{offset:1,color:color+'00'}])},emphasis:{focus:'series',showSymbol:true}}]
     };
     const chart=target==='collected'?collectedChart:treatedChart;
     chartEntrance.render(chart,option,true);
@@ -131,8 +132,8 @@ const collectionDashboard = (() => {
     } else renderEnergy();
     collectedChart ??= echarts.init(collectedChartElement,null,{renderer:'canvas'});
     treatedChart ??= echarts.init(treatedChartElement,null,{renderer:'canvas'});
-    renderSparkline('collected',collected,'#1971e526','Total Collected Volume');
-    renderSparkline('treated',treated,'#5fc8ff26','Total Treated Volume');
+    renderSparkline('collected',collected,'#1971e5','Total Collected Volume');
+    renderSparkline('treated',treated,'#5fc8ff','Total Treated Volume');
   }
 
   document.querySelector('#collection-overview').addEventListener('click',()=>{

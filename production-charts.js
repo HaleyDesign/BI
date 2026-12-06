@@ -237,7 +237,7 @@ const stageChartTooltips = (() => {
       // Treatment: 95% of water meets quality standards (342deg from 12 o'clock).
       element: document.querySelector('[data-donut="treatment-quality"]'),
       unit: '',
-      inner: 0.75,
+      inner: 0.8,
       slices: [
         { to: 342, name: 'Water Meeting Quality Standards', value: '95%' },
         { to: 360, name: 'Remaining', value: '5%' }
@@ -280,7 +280,7 @@ const stageChartTooltips = (() => {
       // Reuse: 95% of reused water meets quality standards (342deg from 12 o'clock).
       element: document.querySelector('[data-donut="reuse-quality"]'),
       unit: '',
-      inner: 0.75,
+      inner: 0.8,
       slices: [
         { to: 342, name: 'Water Meeting Quality Standards', value: '95%' },
         { to: 360, name: 'Remaining', value: '5%' }

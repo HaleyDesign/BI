@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f4f4f4" />
     <link rel="icon" href="./assets/icons/house.svg?v=house-20261116a" type="image/svg+xml" />
     <title>Decision Tower | Overview</title>
-    <link rel="stylesheet" href="./styles.css?v=treatment-reuse-ring-top-20261205" />
+    <link rel="stylesheet" href="./styles.css?v=collection-icon-filter-20261206" />
   </head>
   <body>
     <main id="stage" aria-label="Decision Tower Overview dashboard">
@@ -351,24 +351,29 @@
         <section class="collection-left-column" aria-label="Collection indicators" hidden>
           <div class="collection-crumb-row"><div class="icon-button"><img src="./assets/icons/house.svg" alt="" /></div><div class="crumb collection-crumb"><button type="button" id="collection-overview" class="distribution-crumb-link">Overview</button><span class="crumb-separator">/</span><strong>Collection</strong></div></div>
           <div class="collection-crumb-row"><div class="icon-button"><img src="./assets/icons/map-pin.svg" alt="" /></div><div class="crumb" id="collection-geography">Saudi Arabia</div></div>
-          <article class="glass collection-left-cost">
-            <div><strong>480<small>M SAR</small></strong><span>Total Cost of Wastewater Collection</span></div>
-            <div><strong>405<small>M SAR</small></strong><span>Total Operating Cost of Wastewater Collection</span></div>
-            <div><strong>308<small>M SAR</small></strong><span>Total Capital Servicing Cost with Wastewater Collection</span></div>
-            <div class="collection-left-asset"><b class="kpi-icon"><img src="./assets/icons/dt_icon_circle_dollar_sign.svg" alt="" /></b><strong>71<small>B SAR</small></strong><span>Net Book Value of Wastewater Collection Assets</span></div>
+          <article class="glass collection-kpi-card">
+            <div class="collection-cost-grid">
+              <div><strong>480M<small> SAR</small></strong><span>Total Cost of Wastewater Collection</span></div>
+              <div><strong>405M<small> SAR</small></strong><span>Total Operating Cost of Wastewater Collection</span></div>
+              <div><strong>308M<small> SAR</small></strong><span>Total Capital Servicing Cost with Wastewater Collection</span></div>
+            </div>
+            <div class="collection-left-asset"><b class="kpi-icon"><img src="./assets/treatment/asset-value.svg" alt="" /></b><div><strong>71B<small> SAR</small></strong><span>Net Book Value of Wastewater Collection Assets</span></div></div>
+            <h2>Wastewater Collection Energy Cost &amp; Consumption</h2>
+            <div id="collection-energy-chart" role="img" aria-label="Monthly wastewater collection energy cost and consumption"></div>
           </article>
-          <article class="glass collection-energy-card"><h2>Wastewater Collection Energy Cost &amp; Consumption</h2><div id="collection-energy-chart" role="img" aria-label="Monthly wastewater collection energy cost and consumption"></div></article>
           <article class="glass collection-quality-card">
-            <div><h2>Water Meeting Quality Standards</h2><span class="collection-quality-trend"><img src="./assets/icons/dt_icon_trend_blue.svg" alt="" />1.5% <small>up from last year</small></span></div>
-            <div class="collection-quality-score" data-donut="collection-quality"><strong>95%</strong></div>
-            <div class="collection-quality-summary"><span>Total Parameters<br />Tested</span><strong>80 items</strong></div>
+            <div class="collection-quality-copy"><h2>Water Meeting Quality Standards</h2><div class="collection-quality-trend"><img src="./assets/treatment/trending-up.svg" alt="" /><b>1.5%</b><small>up from last year</small></div></div>
+            <div class="collection-quality-metrics">
+              <div class="collection-quality-score" data-donut="collection-quality" role="img" aria-label="95 percent of water meets quality standards"><strong>95<small>%</small></strong></div>
+              <div class="collection-quality-summary"><span>Total Parameters<br />Tested</span><strong>80 <small>items</small></strong></div>
+            </div>
           </article>
-          <article class="glass collection-supply-card"><div class="collection-supply-value"><strong>18.3<small>Mn m³</small></strong><span>Supply Volume</span></div><div class="collection-donut collection-capex-donut" data-donut="collection-capex"><span>CAPEX</span></div><div class="collection-donut collection-opex-donut" data-donut="collection-opex"><span>OPEX</span></div></article>
+          <article class="glass collection-supply-card"><div class="collection-supply-value"><strong>18.3<small> Mn m³</small></strong><span>Supply Volume</span></div><div class="collection-donut collection-capex-donut" data-donut="collection-capex"><span>CAPEX</span></div><div class="collection-donut collection-opex-donut" data-donut="collection-opex"><span>OPEX</span></div></article>
         </section>
 
         <section class="collection-right-column" aria-label="Collection metrics" hidden>
           <div class="date-row"><button class="period-trigger collection-period-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">01/24/2024 - 03/24/2025 <img src="./assets/icons/dt_icon_chevron_down.svg" alt="" /></button><button class="icon-button" id="collection-print" type="button" aria-label="Print Collection dashboard"><img src="./assets/icons/dt_icon_printer.svg" alt="" /></button></div>
-          <article class="glass collection-alert-card"><div><strong>Major Alerts</strong><img src="./assets/icons/dt_icon_alert_priority.svg" alt="" /></div><p><b>Urgent:</b> Severe Thunderstorm Warning - Possible Water Contamination</p><time>12:45 18-Jan-2025</time><span>Severe thunderstorm in <a href="#" data-region="Northern Borders">Northern Borders</a>, possible water contamination.</span></article>
+          <article class="glass treatment-alert-card collection-alert-card"><div><h2>Major Alerts</h2><img src="./assets/treatment/major-alert.svg" alt="" /></div><p><b>Urgent:</b> Severe Thunderstorm Warning - Possible Water Contamination</p><time datetime="2025-01-18T12:45">12:45 18-Jan-2025</time><span>Severe thunderstorm in <a href="#map" data-region="Northern Borders">Northern Borders</a>, possible water contamination.</span></article>
           <div class="production-right-scroll collection-right-scroll" tabindex="0" aria-label="Collection metrics list">
             <article class="glass collection-connection-card"><div class="collection-summary-grid"><div><strong>18<small> Days</small></strong><span>Time to Fulfil Wastewater Connections</span></div><div><strong>123,000</strong><span>Total Available Wastewater Connections</span></div><div><strong>116,500</strong><span>Number of Wastewater Collection Connections</span></div><div><strong>1,700</strong><span>Total Reconnected Wastewater Connections</span></div></div><div class="collection-bill-ratio"><span>Bill Collection Ratio of Water/Wastewater Services</span><div class="collection-ratio-donut" data-donut="collection-ratio"><strong>80<small>%</small></strong></div><small>Bill Collection Ratio</small></div><div class="collection-billed-amounts"><div><strong>11.2M<small> SAR</small></strong><span>Total Amount Billed for Water Collected</span></div><div><strong>10.3M<small> SAR</small></strong><span>Total Amount from Water Collected</span></div></div></article>
             <article class="glass collection-network-card"><div class="collection-safety"><div><strong>5</strong><span>Total Work Injury Cases<br /><small>(YTD)</small></span></div><div><strong>1</strong><span>Total Work Fatality Cases<br /><small>(YTD)</small></span></div></div><div class="collection-trend-list"><div><span>Total Collected Volume by Wastewater Collection Network <small>(m³)</small></span><div class="collection-trend-chart" id="collection-volume-chart" role="img" aria-label="Collected volume by wastewater network trend"></div></div><div><span>Total Treated Volume of Wastewater <small>(m³)</small></span><div class="collection-trend-chart" id="collection-treated-chart" role="img" aria-label="Treated wastewater volume trend"></div></div></div><div class="collection-network-metrics"><div><strong>6.6</strong><span>Average Population with Wastewater Service</span></div><div><strong>1200<small> km</small></strong><span>Length of Wastewater Collection Network</span></div><div><strong>305</strong><span>Total Sewer Blockages</span></div></div></article>
@@ -705,10 +710,10 @@
     <script src="./transmission.js?v=chart-entrance-1"></script>
     <script src="./storage.js?v=stage-tooltips-20261205b"></script>
     <script src="./distribution.js?v=distribution-tooltips-20261205"></script>
-    <script src="./collection.js?v=collection-tooltips-20261205"></script>
+    <script src="./collection.js?v=collection-figma-20261206"></script>
     <script src="./treatment.js?v=treatment-reuse-tooltips-20261205"></script>
     <script src="./reuse.js?v=treatment-reuse-tooltips-20261205"></script>
-    <script src="./production-charts.js?v=treatment-reuse-ring-top-20261205"></script>
+    <script src="./production-charts.js?v=treatment-figma-20261206"></script>
     <script src="./app.js?v=stage-tooltips-20261205"></script>
   </body>
 </html>
