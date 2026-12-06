@@ -153,7 +153,7 @@ const collectionDashboard = (() => {
       if(active)renderCharts();
       else hideTips();
     },
-    setRegion(region) { geography.textContent=region?'Saudi Arabia / '+region:'Saudi Arabia'; },
+    setRegion(region) { renderGeographyCrumb(geography, region); },
     setPeriod(next) { period.start=next.start;period.end=next.end;renderCharts(); },
     escape() { return false; },
     resize() {

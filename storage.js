@@ -283,7 +283,7 @@ const storageDashboard = (() => {
       if (active) renderChart();
       else this.close();
     },
-    setRegion(region) { geography.textContent = region ? 'Saudi Arabia / ' + region : 'Saudi Arabia'; },
+    setRegion(region) { renderGeographyCrumb(geography, region); },
     setPeriod(nextRange) { range = { ...nextRange }; renderChart(); },
     close() { closePopup(); closeAlert(); },
     escape() {

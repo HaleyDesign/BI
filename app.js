@@ -73,6 +73,25 @@ function mapBaseTransform() {
   return `translate3d(${mapViewportOffsetX}px, ${mapViewportOffsetY}px, 0) scale(${mapViewportScale})`;
 }
 
+function renderGeographyCrumb(crumb, region) {
+  if (!crumb) return;
+  if (!region) {
+    crumb.textContent = 'Saudi Arabia';
+    return;
+  }
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'distribution-crumb-link';
+  reset.textContent = 'Saudi Arabia';
+  reset.addEventListener('click', () => resetMap());
+  const separator = document.createElement('span');
+  separator.className = 'crumb-separator';
+  separator.textContent = '/';
+  const current = document.createElement('strong');
+  current.textContent = region;
+  crumb.replaceChildren(reset, separator, current);
+}
+
 function resetMap() {
   productionPlants.close();
   transmissionDashboard.close();
@@ -84,8 +103,8 @@ function resetMap() {
     region.setAttribute('aria-pressed', 'false');
   });
   mapViewport.removeAttribute('data-selected-region');
-  geographyCrumbs.forEach((crumb) => { crumb.textContent = 'Saudi Arabia'; });
-  if (transmissionGeographyCrumb) transmissionGeographyCrumb.textContent = 'Saudi Arabia';
+  geographyCrumbs.forEach((crumb) => renderGeographyCrumb(crumb, ''));
+  renderGeographyCrumb(transmissionGeographyCrumb?.closest('.crumb'), '');
   distributionDashboard.setRegion('');
   collectionDashboard.setRegion('');
   treatmentDashboard.setRegion('');
@@ -239,8 +258,8 @@ function zoomToRegion(region) {
 
   positionMapOnRegion(region);
   mapViewport.dataset.selectedRegion = region.dataset.region;
-  geographyCrumbs.forEach((crumb) => { crumb.textContent = `Saudi Arabia / ${region.dataset.region}`; });
-  if (transmissionGeographyCrumb) transmissionGeographyCrumb.textContent = `Saudi Arabia / ${region.dataset.region}`;
+  geographyCrumbs.forEach((crumb) => renderGeographyCrumb(crumb, region.dataset.region));
+  renderGeographyCrumb(transmissionGeographyCrumb?.closest('.crumb'), region.dataset.region);
   distributionDashboard.setRegion(region.dataset.region);
   collectionDashboard.setRegion(region.dataset.region);
   treatmentDashboard.setRegion(region.dataset.region);

@@ -95,7 +95,7 @@ const distributionDashboard = (() => {
       if(active)renderChart();
       else chart?.dispatchAction({type:'hideTip'});
     },
-    setRegion(region) { geography.textContent=region?'Saudi Arabia / '+region:'Saudi Arabia'; },
+    setRegion(region) { renderGeographyCrumb(geography, region); },
     setPeriod(nextPeriod) { period={...nextPeriod};renderChart(); },
     escape() { return false; },
     resize() { if(!rightColumn.hidden)chart?.resize(); }

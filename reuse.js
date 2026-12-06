@@ -157,7 +157,7 @@ const reuseDashboard = (() => {
       } else close();
     },
     setRegion(region) {
-      geography.textContent = region ? `Saudi Arabia / ${region}` : 'Saudi Arabia';
+      renderGeographyCrumb(geography, region);
       close();
     },
     setPeriod(next) { period = {...next}; renderCharts(); },
