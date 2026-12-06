@@ -11,7 +11,7 @@ if (regionHitTest) {
   regionHitTest.canvas.width = 1;
   regionHitTest.canvas.height = 1;
 }
-const geographyCrumb = document.querySelector('.geography .crumb');
+const geographyCrumbs = [...document.querySelectorAll('.geography .crumb')];
 const metricCards = [...document.querySelectorAll('.metric-card[role="button"]')];
 const regionModal = document.querySelector('#region-modal');
 const regionModalTitle = document.querySelector('#region-modal-title');
@@ -78,12 +78,13 @@ function resetMap() {
   transmissionDashboard.close();
   storageDashboard.close();
   mapContent.style.transform = mapBaseTransform();
+  mapContent.style.setProperty('--plant-zoom-scale', '1');
   mapRegions.forEach((region) => {
     region.classList.remove('is-selected');
     region.setAttribute('aria-pressed', 'false');
   });
   mapViewport.removeAttribute('data-selected-region');
-  if (geographyCrumb) geographyCrumb.textContent = 'Saudi Arabia';
+  geographyCrumbs.forEach((crumb) => { crumb.textContent = 'Saudi Arabia'; });
   if (transmissionGeographyCrumb) transmissionGeographyCrumb.textContent = 'Saudi Arabia';
   distributionDashboard.setRegion('');
   collectionDashboard.setRegion('');
@@ -222,6 +223,7 @@ function positionMapOnRegion(region) {
   const zoomScale = 2;
   const zoomOffset = regionZoomOffsets[region.dataset.region] || { x: 0, y: 0 };
   mapContent.style.transform = `translate3d(${targetX - x * zoomScale + zoomOffset.x}px, ${targetY - y * zoomScale + zoomOffset.y}px, 0) scale(${zoomScale})`;
+  mapContent.style.setProperty('--plant-zoom-scale', String(mapViewportScale / zoomScale));
 }
 
 function zoomToRegion(region) {
@@ -237,7 +239,7 @@ function zoomToRegion(region) {
 
   positionMapOnRegion(region);
   mapViewport.dataset.selectedRegion = region.dataset.region;
-  if (geographyCrumb) geographyCrumb.textContent = `Saudi Arabia / ${region.dataset.region}`;
+  geographyCrumbs.forEach((crumb) => { crumb.textContent = `Saudi Arabia / ${region.dataset.region}`; });
   if (transmissionGeographyCrumb) transmissionGeographyCrumb.textContent = `Saudi Arabia / ${region.dataset.region}`;
   distributionDashboard.setRegion(region.dataset.region);
   collectionDashboard.setRegion(region.dataset.region);
@@ -472,15 +474,22 @@ if (productionFilters) {
 mapRegions.forEach((region) => {
   region.setAttribute('aria-pressed', 'false');
 });
+function findRegionAtClick(event) {
+  const target = event.target.closest('.map-region');
+  if (target && isClickInsideRegion(event, target)) return target;
+  return mapRegions.find((region) => region !== target && isClickInsideRegion(event, region)) || null;
+}
+
 mapViewport.addEventListener('click', (event) => {
   if (event.target.closest('.plant-marker, .transmission-gate')) return;
   const selected = mapRegions.find((region) => region.classList.contains('is-selected'));
+  const clicked = findRegionAtClick(event);
   if (selected) {
-    if (!isClickInsideRegion(event, selected)) resetMap();
+    if (clicked && clicked !== selected) zoomToRegion(clicked);
+    else if (!clicked) resetMap();
     return;
   }
-  const region = event.target.closest('.map-region');
-  if (region) zoomToRegion(region);
+  if (clicked) zoomToRegion(clicked);
 });
 metricCards.forEach((card) => {
   const toggleActive = () => {
@@ -1059,6 +1068,7 @@ function syncViewport() {
   mapGeographyOffsetY = 79;
   canvas.style.setProperty('--map-marker-scale', 1 / mapGeographyScale);
   mapContent.style.transform = mapBaseTransform();
+  mapContent.style.setProperty('--plant-zoom-scale', '1');
   mapGeography.style.setProperty('--map-geography-offset-x', `${mapGeographyOffsetX}px`);
   mapGeography.style.setProperty('--map-geography-scale', mapGeographyScale);
   mapGeography.style.setProperty('--map-geography-offset-y', `${mapGeographyOffsetY}px`);

@@ -24,21 +24,21 @@ const productionPlants = (() => {
   const plantNudge = { x: -56, y: -3 };
   // Figma has coordinates, categories and statuses, but no facility records. The names and ownership are demo data.
   const plants = [
-    [781,429,'Madinah'], [772,450,'Madinah'], [733,406,'Madinah'],
-    [930,341,'Al Qassim'], [912,398,'Al Qassim'], [877,389,'Al Qassim'],
-    [888,411,'Al Qassim'], [930,398,'Al Qassim'], [991,389,'Riyadh'],
+    [781,429,'Madinah'], [780,461,'Madinah'], [733,406,'Madinah'],
+    [930,341,'Al Qassim'], [911,374,'Al Qassim'], [881,372,'Al Qassim'],
+    [900,348,'Al Qassim'], [953,319,'Al Qassim'], [991,389,'Riyadh'],
     [1046,480,'Riyadh'], [1022,504,'Riyadh'], [998,480,'Riyadh'],
-    [954,471,'Riyadh'], [936,489,'Makkah','off','purification','public','Taif'],
-    [1009,549,'Riyadh'], [985,609,'Riyadh'], [967,609,'Asir','operation','desalination'],
-    [974,649,'Najran'], [934,700,'Jazan','outage'], [785,518,'Makkah','under-dev'],
-    [864,670,'Asir'],
-    [888,679,'Asir'], [877,609,'Al Bahah'], [893,628,'Al Bahah','under-dev'],
-    [829,573,'Makkah'], [781,568,'Makkah'], [829,609,'Makkah'],
-    [888,228,'Al Jawf'], [950,262,'Northern Borders'], [1009,308,"Ha’il"],
-    [1064,348,'Ash Sharqiyah','near-eof'], [1100,439,'Ash Sharqiyah'],
-    [1303,579,'Ash Sharqiyah'], [698,280,'Tabuk'],
-    [1101,320,'Ash Sharqiyah','operation','desalination','private'],
-    [1125,347,'Ash Sharqiyah','operation','desalination']
+    [954,471,'Riyadh'], [857,493,'Makkah','off','purification','public','Taif'],
+    [1009,549,'Riyadh'], [985,609,'Riyadh'], [950,656,'Asir','operation','desalination'],
+    [976,703,'Najran'], [887,715,'Jazan','outage'], [775,517,'Makkah','under-dev'],
+    [926,699,'Asir'],
+    [888,679,'Asir'], [839,618,'Al Bahah'], [839,603,'Al Bahah','under-dev'],
+    [829,573,'Makkah'], [781,568,'Makkah'], [809,602,'Makkah'],
+    [811,169,'Al Jawf'], [964,227,'Northern Borders'], [920,267,"Ha’il"],
+    [1105,320,'Ash Sharqiyah','near-eof'], [1152,429,'Ash Sharqiyah'],
+    [1303,579,'Ash Sharqiyah'], [709,275,'Tabuk'],
+    [1091,291,'Ash Sharqiyah','operation','desalination','private'],
+    [1128,348,'Ash Sharqiyah','operation','desalination']
   ].map(([x,y,region,status = 'operation',type = 'purification',scope = 'public',city], index) => ({
     // Invert the existing full-screen map transform so the pins stay with the geography on zoom.
     x: (x + 242 + plantNudge.x) / 1.2 - 12, y: (y + 158 + plantNudge.y) / 1.2 - 79,
